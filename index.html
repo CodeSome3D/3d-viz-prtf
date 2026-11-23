@@ -803,7 +803,7 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="css/style.css?v=20261114a">
-  <link rel="stylesheet" href="css/studio.css?v=20261120a">
+  <link rel="stylesheet" href="css/studio.css?v=20261123a">
 </head>
 <body>
   <a class="skip-link" href="#workStart" data-i18n="skip">Skip to work</a>
@@ -1253,6 +1253,12 @@
       <div class="editor-body">
         <!-- PANEL 1: EDIT EXISTING ARTWORK -->
         <div id="panelEditExisting" class="editor-panel">
+          <!-- Step through the works (and the images of a project) without leaving the editor -->
+          <div class="editor-step-row">
+            <button type="button" id="editPrev" class="btn btn-outline editor-step-btn" title="Previous (Alt + Left arrow)">&larr; Previous</button>
+            <span id="editPos" class="editor-step-pos" aria-live="polite">1 / 1</span>
+            <button type="button" id="editNext" class="btn btn-outline editor-step-btn" title="Next (Alt + Right arrow)">Next &rarr;</button>
+          </div>
           <div class="editor-selector-row">
             <label for="selectWorkItem" class="form-label">Select Artwork to Edit</label>
             <select id="selectWorkItem" class="form-control">
@@ -1777,8 +1783,8 @@
   <!-- Scripts -->
   <script src="data/works.js?v=20261115a"></script>
   <script src="js/i18n.js?v=20261116a"></script>
-  <script src="js/app.js?v=20261115e"></script>
-  <script src="js/editor.js?v=20261115a"></script>
+  <script src="js/app.js?v=20261123a"></script>
+  <script src="js/editor.js?v=20261123a"></script>
   <script src="js/ba-widget.js?v=20261116b"></script>
 </body>
 </html>

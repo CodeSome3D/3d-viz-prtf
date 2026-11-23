@@ -368,6 +368,57 @@
     return [];
   }
 
+  // ---- Previous / Next ----
+  // Steps go through the works in gallery order; a project is visited image by image (its items),
+  // so every picture can be edited in a row. Edits are saved (browser copy) before moving on.
+  function editTargets() {
+    const app = window.PORTFOLIO_APP;
+    const works = window.PORTFOLIO_WORKS || [];
+    let list = app && app.getVisibleWorks ? app.getVisibleWorks().filter(w => works.includes(w)) : works;
+    if (!list.length) list = works;
+    const targets = [];
+    list.forEach(w => {
+      if (isProject(w)) w.items.forEach((_, i) => targets.push([w, i]));
+      else targets.push([w, -1]);
+    });
+    return targets;
+  }
+
+  function currentTargetIndex(targets) {
+    const idx = Math.max(0, editingItemIndex);
+    let i = targets.findIndex(([w, n]) => w === currentEditingItem && n === (isProject(currentEditingItem) ? idx : -1));
+    if (i < 0) i = targets.findIndex(([w]) => w === currentEditingItem);
+    return i;
+  }
+
+  function updateStepper() {
+    const pos = document.getElementById('editPos');
+    if (!pos) return;
+    const targets = editTargets();
+    const i = currentTargetIndex(targets);
+    const wholeProject = isProject(currentEditingItem) && editingItemIndex < 0;
+    pos.textContent = i < 0 ? `- / ${targets.length}` : `${i + 1} / ${targets.length}${wholeProject ? ' (whole project)' : ''}`;
+    const prev = document.getElementById('editPrev');
+    const next = document.getElementById('editNext');
+    if (prev) prev.disabled = targets.length < 2;
+    if (next) next.disabled = targets.length < 2;
+  }
+
+  function stepEditor(direction) {
+    if (!currentEditingItem) return;
+    saveCurrentItem(false);
+    const targets = editTargets();
+    if (!targets.length) return;
+    let i = currentTargetIndex(targets);
+    // From "whole project": Next starts at its first image, Previous goes to the work before it
+    if (isProject(currentEditingItem) && editingItemIndex < 0 && direction > 0 && i >= 0) i -= 1;
+    // The open work is hidden by the gallery filters: jump into the filtered list (first or last)
+    const n = i < 0 ? (direction > 0 ? 0 : targets.length - 1) : (i + direction + targets.length) % targets.length;
+    const [work, itemIndex] = targets[n];
+    populateSelectOptions(work.id);
+    loadItemIntoForm(work, itemIndex);
+  }
+
   function loadItemIntoForm(item, itemIndex = -1) {
     if (!item) return;
     currentEditingItem = item;
@@ -423,6 +474,7 @@
       editFieldItemsWrap.style.display = '';
     }
     selectWorkItem.value = item.id;
+    updateStepper();
     updatePositionControls(item);
   }
 
@@ -984,6 +1036,7 @@ window.PORTFOLIO_WORKS = ${JSON.stringify(window.PORTFOLIO_WORKS, null, 2)};
     const isAddNew = tab === 'addNew';
     const isReorder = tab === 'reorder';
     const isEdit = !isAddNew && !isReorder;
+    if (isEdit) updateStepper(); // gallery filters may have changed since the editor was last open
 
     if (tabEditExisting) {
       tabEditExisting.classList.toggle('active', isEdit);
@@ -1530,6 +1583,21 @@ window.PORTFOLIO_WORKS = ${JSON.stringify(window.PORTFOLIO_WORKS, null, 2)};
   }
 
   // Public API
+  // Buttons and Alt + Left / Right while the editor's Edit tab is open
+  (function bindStepper() {
+    const prev = document.getElementById('editPrev');
+    const next = document.getElementById('editNext');
+    if (prev) prev.addEventListener('click', () => stepEditor(-1));
+    if (next) next.addEventListener('click', () => stepEditor(1));
+    window.addEventListener('keydown', (e) => {
+      if (!e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      const panel = document.getElementById('panelEditExisting');
+      if (!editorDialog || !editorDialog.open || !panel || panel.style.display === 'none') return;
+      e.preventDefault(); // also stops the browser's Alt+Left "back"
+      stepEditor(e.key === 'ArrowRight' ? 1 : -1);
+    });
+  })();
+
   window.PORTFOLIO_EDITOR = {
     openWithItem: function (item, itemIndex = -1) {
       if (!editorDialog) return;

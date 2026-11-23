@@ -1294,6 +1294,11 @@
     isProject: isProject,
     INDUSTRIES: INDUSTRIES,
     slugify: slugify,
+    // Works in the order the gallery shows them (filters, search and sort applied; Personal section last)
+    getVisibleWorks: function () {
+      const list = state.filteredWorks.length ? state.filteredWorks : state.works;
+      return [...list.filter(w => !isPersonal(w)), ...list.filter(isPersonal)];
+    },
     getWorkKey: getWorkKey,
     fillItemTexts: fillItemTexts,
     getCardImage: getCardImage,

@@ -705,3 +705,8 @@ body {
 .editor-step-btn { padding: 0.45rem 0.9rem; font-size: 0.82rem; }
 .editor-step-btn:disabled { opacity: 0.4; cursor: default; }
 .editor-step-pos { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); }
+
+/* Portfolio page (3d-prtf-eb/): pre-redesign filters, Category / DCC / Renderer always visible */
+@media (min-width: 641px) {
+  body[data-page="portfolio"] .controls-panel .filter-row-unified:not(.is-open) { display: flex; }
+}

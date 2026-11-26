@@ -17,6 +17,13 @@
   const INDUSTRIES = ['Industrial machinery', 'Consumer products', 'Exploded views & internals', 'Architecture', 'Personal'];
   const PERSONAL = 'Personal';
 
+  // Pages in a subfolder (3d-prtf-eb/) share data/, images/ and thumbs/ with the main page:
+  // <body data-asset-base="../"> prefixes the relative paths from works.js. Empty on the main page.
+  const ASSET_BASE = (document.body && document.body.dataset.assetBase) || '';
+  function asset(path) {
+    return !path || /^(https?:|data:|blob:|\/)/i.test(path) ? path : ASSET_BASE + path;
+  }
+
   // Interface texts come from js/i18n.js (EN | PL); without it, keys fall back to English-ish defaults
   const I18N = window.I18N || { t: (k) => k, label: (p, v) => v, lang: 'en' };
   const t = (key, vars) => I18N.t(key, vars);
@@ -552,9 +559,12 @@
     if (state.openProject) {
       main = getProjectEntries(state.openProject);
       personal = [];
-    } else {
+    } else if (elements.personalGrid) {
       main = state.filteredWorks.filter(w => !isPersonal(w));
       personal = state.filteredWorks.filter(isPersonal);
+    } else {
+      main = state.filteredWorks;
+      personal = [];
     }
     state.displayList = [...main, ...personal];
 
@@ -579,7 +589,7 @@
       const project = isProject(item);
       const cover = getCover(item);
       const video = isVideo(cover);
-      const fallback = cover.file && !video ? cover.file : getYouTubeThumb(cover);
+      const fallback = cover.file && !video ? asset(cover.file) : getYouTubeThumb(cover);
       // Studio theme: inside an open project the first image is shown large on desktop (see css/studio.css),
       // so on wide screens it loads the full image instead of the 800px thumbnail.
       const feature = Boolean(state.openProject) && index === 0;
@@ -591,7 +601,7 @@
       return `
         <article class="art-card${project ? ' is-project' : ''}${feature ? ' is-feature' : ''}" data-index="${index}">
           <div class="art-media-wrap">
-            ${feature && cover.file && !video ? `<picture><source media="(min-width: 1025px)" srcset="${escapeHtml(cover.file)}">` : ''}
+            ${feature && cover.file && !video ? `<picture><source media="(min-width: 1025px)" srcset="${escapeHtml(asset(cover.file))}">` : ''}
             <img 
               class="art-img" 
               src="${escapeHtml(getCardImage(item))}" 
@@ -862,7 +872,7 @@
       stopLightboxVideo();
       elements.lightboxImgContainer.hidden = false;
       if (elements.stageControls) elements.stageControls.hidden = false;
-      elements.lightboxImg.src = media.file;
+      elements.lightboxImg.src = asset(media.file);
     }
     elements.lightboxImg.alt = getAltText(media);
     elements.lightboxCounter.textContent = `${state.currentLightboxIndex + 1} / ${state.lightboxList.length}`;
@@ -1297,9 +1307,11 @@
     // Works in the order the gallery shows them (filters, search and sort applied; Personal section last)
     getVisibleWorks: function () {
       const list = state.filteredWorks.length ? state.filteredWorks : state.works;
+      if (!elements.personalGrid) return list;
       return [...list.filter(w => !isPersonal(w)), ...list.filter(isPersonal)];
     },
     getWorkKey: getWorkKey,
+    asset: asset,
     fillItemTexts: fillItemTexts,
     getCardImage: getCardImage,
     normalizePath: normalizePath,
@@ -1364,7 +1376,7 @@
 
   function getCardImage(item) {
     const cover = getCover(item);
-    if (cover && cover.file) return getThumbPath(cover.file);
+    if (cover && cover.file) return asset(getThumbPath(cover.file));
     return getYouTubeThumb(cover);
   }
 

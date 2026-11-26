@@ -196,7 +196,7 @@
   function getPreviewImage(item) {
     if (!item) return '';
     const cover = isProject(item) ? item.items[0] : item;
-    if (cover.file) return cover.file;
+    if (cover.file) return window.PORTFOLIO_APP && window.PORTFOLIO_APP.asset ? window.PORTFOLIO_APP.asset(cover.file) : cover.file;
     return window.PORTFOLIO_APP ? window.PORTFOLIO_APP.getCardImage(cover) : '';
   }
 
@@ -1146,7 +1146,7 @@ window.PORTFOLIO_WORKS = ${JSON.stringify(window.PORTFOLIO_WORKS, null, 2)};
     }
 
     if (newPreviewStrip && newPreviewImg) {
-      newPreviewImg.src = filePath;
+      newPreviewImg.src = window.PORTFOLIO_APP && window.PORTFOLIO_APP.asset ? window.PORTFOLIO_APP.asset(filePath) : filePath;
       if (newPreviewTitleText) newPreviewTitleText.textContent = newFieldTitle.value || 'New Artwork';
       if (newPreviewPathText) newPreviewPathText.textContent = filePath;
       newPreviewStrip.style.display = 'flex';

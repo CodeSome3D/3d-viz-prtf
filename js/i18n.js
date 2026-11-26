@@ -123,7 +123,19 @@
       'lightbox.seeProject': { one: 'See the whole project ({n} item)', other: 'See the whole project ({n} items)' },
       'lightbox.backToAll': 'Back to all works',
       'lightbox.inProject': 'Project: {name}',
-      'backToTop': 'Back to top'
+      'backToTop': 'Back to top',
+      // 3d-prtf-eb/ (portfolio page, pre-redesign copy)
+      'pf.meta.title': 'Egor Baklykov - 3D Product Visualization & CGI Artist Portfolio',
+      'pf.meta.description': '3D artist Egor Baklykov: product visualization, architectural renders and concept art made in Blender, 3ds Max and Cinema 4D with Cycles, Corona and Redshift.',
+      'pf.subtitle': '3D Content Creation & Visualization',
+      'pf.kicker.role': '3D Generalist',
+      'pf.hero.title': '3D Product Visualization',
+      'pf.hero.text': 'Product, concept and architectural renders. Every work lists the software and render engine behind it.',
+      'pf.nav.ai': 'AI Portfolio',
+      'pf.nav.aiTitle': 'Open my AI art portfolio',
+      'pf.works.heading': 'Selected 3D renders',
+      'pf.footer.title': 'Egor Baklykov - 3D Visualization Artist',
+      'pf.footer.note': 'Product visualization, archviz and concept art in Blender, 3ds Max and Cinema 4D. © 2026 Egor Baklykov'
     },
 
     pl: {
@@ -236,7 +248,19 @@
       'lightbox.seeProject': 'Zobacz cały projekt ({n})',
       'lightbox.backToAll': 'Wróć do wszystkich prac',
       'lightbox.inProject': 'Projekt: {name}',
-      'backToTop': 'Do góry'
+      'backToTop': 'Do góry',
+      // 3d-prtf-eb/ (portfolio page)
+      'pf.meta.title': 'Egor Baklykov - portfolio wizualizacji produktów 3D i grafiki CGI',
+      'pf.meta.description': 'Grafik 3D Egor Baklykov: wizualizacje produktów, architektury i concept art wykonane w Blenderze, 3ds Max i Cinema 4D z użyciem Cycles, Corona i Redshift.',
+      'pf.subtitle': 'Tworzenie i wizualizacja treści 3D',
+      'pf.kicker.role': 'Grafik 3D (generalista)',
+      'pf.hero.title': 'Wizualizacje produktów 3D',
+      'pf.hero.text': 'Rendery produktów, koncepcji i architektury. Przy każdej pracy podane są program i silnik renderujący.',
+      'pf.nav.ai': 'Portfolio AI',
+      'pf.nav.aiTitle': 'Otwórz moje portfolio AI',
+      'pf.works.heading': 'Wybrane rendery 3D',
+      'pf.footer.title': 'Egor Baklykov - grafik 3D, wizualizacje',
+      'pf.footer.note': 'Wizualizacje produktów, architektury i concept art w Blenderze, 3ds Max i Cinema 4D. © 2026 Egor Baklykov'
     }
   };
 
@@ -298,9 +322,10 @@
     if (!root) {
       document.documentElement.classList.remove('i18n-pending');
       document.documentElement.lang = lang;
-      document.title = t('meta.title');
+      const root = document.documentElement;
+      document.title = t(root.dataset.i18nTitle || 'meta.title');
       const desc = document.querySelector('meta[name="description"]');
-      if (desc) desc.setAttribute('content', t('meta.description'));
+      if (desc) desc.setAttribute('content', t(root.dataset.i18nDesc || 'meta.description'));
       document.querySelectorAll('[data-lang]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang)));
     }
   }

@@ -856,7 +856,7 @@
 
   function updateLightboxContent(item) {
     // A project in the main gallery shows its cover (first image or video); the info below is the project's
-    const media = isProject(item) ? getProjectEntries(item)[0] : item;
+    const media = isProject(item) ? getProjectEntries(item)[coverIndex(item)] : item;
     const videoId = getYouTubeId(media.youtube);
     const wrapper = elements.lightboxImg.closest('.lightbox-wrapper');
     if (wrapper) wrapper.scrollTop = 0;
@@ -1311,6 +1311,7 @@
       return [...list.filter(w => !isPersonal(w)), ...list.filter(isPersonal)];
     },
     getWorkKey: getWorkKey,
+    getCover: getCover,
     asset: asset,
     fillItemTexts: fillItemTexts,
     getCardImage: getCardImage,
@@ -1413,6 +1414,10 @@
   // A saved copy keeps its order and texts, but its images always take their path from works.js when it has them
   function resolveSavedPaths(item, defaultFiles) {
     if (!item || typeof item !== 'object') return;
+    if (typeof item.cover === 'string' && item.cover && !item.cover.startsWith('youtube:')) {
+      const cover = normalizePath(item.cover);
+      item.cover = defaultFiles.get(fileName(cover)) || cover;
+    }
     (Array.isArray(item.items) ? item.items : [item]).forEach(it => {
       if (!it || !it.file) return;
       const file = normalizePath(it.file);
@@ -1439,8 +1444,16 @@
     return !!(item && item.project && Array.isArray(item.items) && item.items.length > 0);
   }
 
+  // A project's card shows its "cover" item (works.js: "cover": "<image path>" or "youtube:<id>");
+  // missing or no longer in the project = the first item
+  function coverIndex(project) {
+    if (!isProject(project) || !project.cover) return 0;
+    const i = project.items.findIndex(it => getWorkKey(it) === project.cover);
+    return i < 0 ? 0 : i;
+  }
+
   function getCover(item) {
-    return isProject(item) ? item.items[0] : item;
+    return isProject(item) ? item.items[coverIndex(item)] : item;
   }
 
   // Project items that were separate artworks keep that artwork's own info (title, description, year, category, tools / models),

@@ -7,7 +7,7 @@
  *   ("Personal" works are shown in the separate Personal section below the main grid)
  * YouTube videos: add "youtube": "https://youtu.be/VIDEO_ID" ("file" is then an optional poster image)
  * Projects: "project": "url-slug" + "items": [{ "file": ... } or { "youtube": ... }, ...] (2+ items, first = cover)
- * Last updated: 2026-11-14
+ * Last updated: 2026-12-03
  */
 
 window.PORTFOLIO_WORKS = [
@@ -93,6 +93,76 @@ window.PORTFOLIO_WORKS = [
   },
   {
     "id": "004",
+    "name": "GoldLine - Electrosurgical Pen CAD model",
+    "project": "goldline-electrosurgical-pen-cad-model",
+    "items": [
+      {
+        "file": "images/goldline-cad/goldline-01-cad-logo.jpg",
+        "description": "GoldLine CAD view 01",
+        "name": "GoldLine 01"
+      },
+      {
+        "file": "images/goldline-cad/goldline-02-cad-logo.jpg",
+        "description": "GoldLine CAD view 02",
+        "name": "GoldLine 02"
+      },
+      {
+        "file": "images/goldline-cad/goldline-03-cad-logo.jpg",
+        "description": "GoldLine CAD view 03",
+        "name": "GoldLine 03"
+      },
+      {
+        "file": "images/goldline-cad/goldline-04-logo.jpg",
+        "description": "GoldLine overall view",
+        "name": "GoldLine 04"
+      },
+      {
+        "file": "images/goldline-cad/goldline-05-logo.png",
+        "description": "GoldLine flat view",
+        "name": "GoldLine 05"
+      },
+      {
+        "file": "images/goldline-cad/goldline-06-logo.jpg",
+        "description": "GoldLine buttons",
+        "name": "GoldLine 06"
+      },
+      {
+        "file": "images/goldline-cad/goldline-07-logo.jpg",
+        "description": "GoldLine blade view",
+        "name": "GoldLine 07"
+      },
+      {
+        "file": "images/goldline-cad/goldline-08-logo.jpg",
+        "description": "GoldLine before operation",
+        "name": "GoldLine 08"
+      },
+      {
+        "file": "images/goldline-cad/goldline-09-logo.jpg",
+        "description": "GoldLine in use 01",
+        "name": "GoldLine 09"
+      },
+      {
+        "file": "images/goldline-cad/goldline-10-logo.jpg",
+        "description": "GoldLine in use 02",
+        "name": "GoldLine 10"
+      }
+    ],
+    "dcc": [
+      "3ds Max",
+      "Blender",
+      "Autodesk Fusion"
+    ],
+    "renderer": "Redshift",
+    "category": "Product",
+    "year": "2026",
+    "description": "CAD modelling and hybrid rendering of an electrosurgical pen",
+    "industries": [
+      "Consumer products"
+    ],
+    "cover": "images/goldline-cad/goldline-09-logo.jpg"
+  },
+  {
+    "id": "005",
     "name": "Clicker Microdevice Internals",
     "file": "images/product_clicker-microdevice_01.png",
     "dcc": [
@@ -108,7 +178,7 @@ window.PORTFOLIO_WORKS = [
     "description": "High-tech industrial product design visualization."
   },
   {
-    "id": "005",
+    "id": "006",
     "name": "Industrial Mechanism",
     "dcc": [
       "Cinema 4D",
@@ -137,7 +207,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "006",
+    "id": "007",
     "name": "King Air",
     "file": "images/product_king-air_01.png",
     "dcc": [
@@ -153,7 +223,7 @@ window.PORTFOLIO_WORKS = [
     "description": "Electric converted King Air aircraft with the new skin."
   },
   {
-    "id": "007",
+    "id": "008",
     "name": "Dansk Gummy Industry",
     "dcc": [
       "Blender"
@@ -177,7 +247,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "008",
+    "id": "009",
     "name": "Modern 3D Printed House",
     "dcc": [
       "3ds Max"
@@ -221,7 +291,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "009",
+    "id": "010",
     "name": "Ring Crown - Studio Showcase",
     "file": "images/product_ring-crown_01.png",
     "dcc": [
@@ -236,7 +306,7 @@ window.PORTFOLIO_WORKS = [
     "description": "High-end luxury jewelry product rendering featuring studio caustics and diamond dispersion modeled with precision in Autodesk Fusion."
   },
   {
-    "id": "010",
+    "id": "011",
     "name": "Warehouse Industrial Logistics",
     "file": "images/product_kruger-pallet_01.png",
     "dcc": [
@@ -252,7 +322,7 @@ window.PORTFOLIO_WORKS = [
     "description": "Commercial logistics packaging visualization featuring accurate shaders."
   },
   {
-    "id": "011",
+    "id": "012",
     "name": "Apple Recover Center",
     "youtube": "https://youtu.be/Q37Ps1oCBTA",
     "dcc": [
@@ -267,7 +337,7 @@ window.PORTFOLIO_WORKS = [
     "description": "Apple Recover Center commercial for local store"
   },
   {
-    "id": "012",
+    "id": "013",
     "name": "Koh-Saah Ring",
     "dcc": [
       "3ds Max",
@@ -296,7 +366,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "013",
+    "id": "014",
     "name": "Crypto Coins",
     "dcc": [
       "Blender"
@@ -338,7 +408,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "014",
+    "id": "015",
     "name": "Space Teapot",
     "youtube": "https://youtu.be/YuVY5nLMOYQ",
     "dcc": [
@@ -353,7 +423,7 @@ window.PORTFOLIO_WORKS = [
     "description": "Short fun animation made with tyFlow and Phoenix FD"
   },
   {
-    "id": "015",
+    "id": "016",
     "name": "Cinematic Views Exploration",
     "dcc": [
       "Cinema 4D"
@@ -384,7 +454,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "016",
+    "id": "017",
     "name": "Veritamorph Jukebox",
     "dcc": [
       "Cinema 4D"
@@ -408,7 +478,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "017",
+    "id": "018",
     "name": "R&D Visuals",
     "dcc": [
       "3ds Max",

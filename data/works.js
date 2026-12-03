@@ -2,8 +2,8 @@
  * PORTFOLIO WORKS DATA
  * ----------------------------------------------------
  * Allowed DCC Tools: "3ds Max", "Blender", "Cinema 4D", "Autodesk Fusion", "ZBrush"
- * Allowed Render Engines: "Corona", "Cycles", "Redshift"
- * Industries (one or more): "Industrial machinery", "Consumer products", "Exploded views & internals", "Architecture", "Personal"
+ * Allowed Render Engines: "Corona", "Cycles", "Redshift", "Hybrid" (3D renders combined with AI)
+ * Industries (one or more): "Industrial machinery", "Consumer products", "Medical equipment", "Exploded views & internals", "Architecture", "Personal"
  *   ("Personal" works are shown in the separate Personal section below the main grid)
  * YouTube videos: add "youtube": "https://youtu.be/VIDEO_ID" ("file" is then an optional poster image)
  * Projects: "project": "url-slug" + "items": [{ "file": ... } or { "youtube": ... }, ...] (2+ items, first = cover)
@@ -149,10 +149,9 @@ window.PORTFOLIO_WORKS = [
     ],
     "dcc": [
       "3ds Max",
-      "Blender",
       "Autodesk Fusion"
     ],
-    "renderer": "Redshift",
+    "renderer": "Hybrid",
     "category": "Product",
     "year": "2026",
     "description": "CAD modelling and hybrid rendering of an electrosurgical pen",
@@ -163,6 +162,70 @@ window.PORTFOLIO_WORKS = [
   },
   {
     "id": "005",
+    "name": "PlumePort CAD model",
+    "project": "plumeport-cad-model",
+    "items": [
+      {
+        "file": "images/plumeport-01-cad-logo.jpg",
+        "name": "PlumePort 01",
+        "description": "PlumePort CAD model 01"
+      },
+      {
+        "file": "images/plumeport-02-cad-logo.jpg",
+        "name": "PlumePort 02",
+        "description": "PlumePort CAD model 02"
+      },
+      {
+        "file": "images/plumeport-03-cad-logo.jpg",
+        "name": "PlumePort 03",
+        "description": "PlumePort CAD model 03"
+      },
+      {
+        "file": "images/plumeport-04-logo.jpg",
+        "name": "PlumePort 04",
+        "description": "PlumePort main view"
+      },
+      {
+        "file": "images/plumeport-05-logo.png",
+        "name": "PlumePort 05",
+        "description": "PlumePort dial closeup"
+      },
+      {
+        "file": "images/plumeport-06-logo.jpg",
+        "name": "PlumePort 06",
+        "description": "PlumePort crossection"
+      },
+      {
+        "file": "images/plumeport-07-logo.jpg",
+        "name": "PlumePort 07",
+        "description": "PlumePort before operation"
+      },
+      {
+        "file": "images/plumeport-08-logo.jpg",
+        "name": "PlumePort 08",
+        "description": "PlumePort real scale"
+      },
+      {
+        "file": "images/plumeport-09-logo.jpg",
+        "name": "PlumePort 09",
+        "description": "PlumePort in use"
+      }
+    ],
+    "cover": "images/plumeport-08-logo.jpg",
+    "dcc": [
+      "3ds Max",
+      "Autodesk Fusion"
+    ],
+    "renderer": "Hybrid",
+    "category": "Hard Surface",
+    "year": "2026",
+    "description": "PlumePort - a passive laparoscopic smoke filtration device",
+    "industries": [
+      "Medical equipment"
+    ]
+  },
+  {
+    "id": "006",
     "name": "Clicker Microdevice Internals",
     "file": "images/product_clicker-microdevice_01.png",
     "dcc": [
@@ -178,7 +241,7 @@ window.PORTFOLIO_WORKS = [
     "description": "High-tech industrial product design visualization."
   },
   {
-    "id": "006",
+    "id": "007",
     "name": "Industrial Mechanism",
     "dcc": [
       "Cinema 4D",
@@ -207,7 +270,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "007",
+    "id": "008",
     "name": "King Air",
     "file": "images/product_king-air_01.png",
     "dcc": [
@@ -223,7 +286,7 @@ window.PORTFOLIO_WORKS = [
     "description": "Electric converted King Air aircraft with the new skin."
   },
   {
-    "id": "008",
+    "id": "009",
     "name": "Dansk Gummy Industry",
     "dcc": [
       "Blender"
@@ -247,7 +310,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "009",
+    "id": "010",
     "name": "Modern 3D Printed House",
     "dcc": [
       "3ds Max"
@@ -291,7 +354,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "010",
+    "id": "011",
     "name": "Ring Crown - Studio Showcase",
     "file": "images/product_ring-crown_01.png",
     "dcc": [
@@ -306,7 +369,7 @@ window.PORTFOLIO_WORKS = [
     "description": "High-end luxury jewelry product rendering featuring studio caustics and diamond dispersion modeled with precision in Autodesk Fusion."
   },
   {
-    "id": "011",
+    "id": "012",
     "name": "Warehouse Industrial Logistics",
     "file": "images/product_kruger-pallet_01.png",
     "dcc": [
@@ -322,7 +385,7 @@ window.PORTFOLIO_WORKS = [
     "description": "Commercial logistics packaging visualization featuring accurate shaders."
   },
   {
-    "id": "012",
+    "id": "013",
     "name": "Apple Recover Center",
     "youtube": "https://youtu.be/Q37Ps1oCBTA",
     "dcc": [
@@ -337,7 +400,7 @@ window.PORTFOLIO_WORKS = [
     "description": "Apple Recover Center commercial for local store"
   },
   {
-    "id": "013",
+    "id": "014",
     "name": "Koh-Saah Ring",
     "dcc": [
       "3ds Max",
@@ -366,7 +429,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "014",
+    "id": "015",
     "name": "Crypto Coins",
     "dcc": [
       "Blender"
@@ -408,7 +471,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "015",
+    "id": "016",
     "name": "Space Teapot",
     "youtube": "https://youtu.be/YuVY5nLMOYQ",
     "dcc": [
@@ -423,7 +486,7 @@ window.PORTFOLIO_WORKS = [
     "description": "Short fun animation made with tyFlow and Phoenix FD"
   },
   {
-    "id": "016",
+    "id": "017",
     "name": "Cinematic Views Exploration",
     "dcc": [
       "Cinema 4D"
@@ -454,7 +517,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "017",
+    "id": "018",
     "name": "Veritamorph Jukebox",
     "dcc": [
       "Cinema 4D"
@@ -478,7 +541,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "018",
+    "id": "019",
     "name": "R&D Visuals",
     "dcc": [
       "3ds Max",

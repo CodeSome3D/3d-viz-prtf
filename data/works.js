@@ -166,52 +166,42 @@ window.PORTFOLIO_WORKS = [
     "project": "plumeport-cad-model",
     "items": [
       {
-        "file": "images/plumeport-01-cad-logo.jpg",
-        "name": "PlumePort 01",
-        "description": "PlumePort CAD model 01"
+        "file": "images/plumeport-cad/plumeport-01-cad-logo.jpg",
+        "name": "PlumePort 01"
       },
       {
-        "file": "images/plumeport-02-cad-logo.jpg",
-        "name": "PlumePort 02",
-        "description": "PlumePort CAD model 02"
+        "file": "images/plumeport-cad/plumeport-02-cad-logo.jpg",
+        "name": "PlumePort 02"
       },
       {
-        "file": "images/plumeport-03-cad-logo.jpg",
-        "name": "PlumePort 03",
-        "description": "PlumePort CAD model 03"
+        "file": "images/plumeport-cad/plumeport-03-cad-logo.jpg",
+        "name": "PlumePort 03"
       },
       {
-        "file": "images/plumeport-04-logo.jpg",
-        "name": "PlumePort 04",
-        "description": "PlumePort main view"
+        "file": "images/plumeport-cad/plumeport-04-logo.jpg",
+        "name": "PlumePort 04"
       },
       {
-        "file": "images/plumeport-05-logo.png",
-        "name": "PlumePort 05",
-        "description": "PlumePort dial closeup"
+        "file": "images/plumeport-cad/plumeport-05-logo.png",
+        "name": "PlumePort 05"
       },
       {
-        "file": "images/plumeport-06-logo.jpg",
-        "name": "PlumePort 06",
-        "description": "PlumePort crossection"
+        "file": "images/plumeport-cad/plumeport-06-logo.jpg",
+        "name": "PlumePort 06"
       },
       {
-        "file": "images/plumeport-07-logo.jpg",
-        "name": "PlumePort 07",
-        "description": "PlumePort before operation"
+        "file": "images/plumeport-cad/plumeport-07-logo.jpg",
+        "name": "PlumePort 07"
       },
       {
-        "file": "images/plumeport-08-logo.jpg",
-        "name": "PlumePort 08",
-        "description": "PlumePort real scale"
+        "file": "images/plumeport-cad/plumeport-08-logo.jpg",
+        "name": "PlumePort 08"
       },
       {
-        "file": "images/plumeport-09-logo.jpg",
-        "name": "PlumePort 09",
-        "description": "PlumePort in use"
+        "file": "images/plumeport-cad/plumeport-09-logo.jpg",
+        "name": "PlumePort 09"
       }
     ],
-    "cover": "images/plumeport-08-logo.jpg",
     "dcc": [
       "3ds Max",
       "Autodesk Fusion"
@@ -222,7 +212,8 @@ window.PORTFOLIO_WORKS = [
     "description": "PlumePort - a passive laparoscopic smoke filtration device",
     "industries": [
       "Medical equipment"
-    ]
+    ],
+    "cover": "images/plumeport-cad/plumeport-08-logo.jpg"
   },
   {
     "id": "006",

@@ -14,7 +14,7 @@
   const ALLOWED_RENDERERS = ['Corona', 'Cycles', 'Redshift'];
   // Primary filter by industry / task. A work can have several ("industries" array in works.js).
   // "Personal" works are shown in their own section below the main grid.
-  const INDUSTRIES = ['Industrial machinery', 'Consumer products', 'Exploded views & internals', 'Architecture', 'Personal'];
+  const INDUSTRIES = ['Industrial machinery', 'Consumer products', 'Medical equipment', 'Exploded views & internals', 'Architecture', 'Personal'];
   const PERSONAL = 'Personal';
 
   // Pages in a subfolder (3d-prtf-eb/) share data/, images/ and thumbs/ with the main page:

@@ -648,7 +648,7 @@
  * PORTFOLIO WORKS DATA
  * ----------------------------------------------------
  * Allowed DCC Tools: "3ds Max", "Blender", "Cinema 4D", "Autodesk Fusion", "ZBrush"
- * Allowed Render Engines: "Corona", "Cycles", "Redshift"
+ * Allowed Render Engines: "Corona", "Cycles", "Redshift", "Hybrid" (3D renders combined with AI)
  * Industries (one or more): "Industrial machinery", "Consumer products", "Medical equipment", "Exploded views & internals", "Architecture", "Personal"
  *   ("Personal" works are shown in the separate Personal section below the main grid)
  * YouTube videos: add "youtube": "https://youtu.be/VIDEO_ID" ("file" is then an optional poster image)

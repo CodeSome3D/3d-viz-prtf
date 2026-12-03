@@ -11,7 +11,7 @@
   // Allowed Filter Values requested by artist
   const ALLOWED_CATEGORIES = ['Archviz', 'Concept Art', 'Hard Surface', 'Product'];
   const ALLOWED_DCCS = ['3ds Max', 'Blender', 'Cinema 4D', 'Autodesk Fusion', 'ZBrush'];
-  const ALLOWED_RENDERERS = ['Corona', 'Cycles', 'Redshift'];
+  const ALLOWED_RENDERERS = ['Corona', 'Cycles', 'Redshift', 'Hybrid'];  // Hybrid: 3D renders combined with AI
   // Primary filter by industry / task. A work can have several ("industries" array in works.js).
   // "Personal" works are shown in their own section below the main grid.
   const INDUSTRIES = ['Industrial machinery', 'Consumer products', 'Medical equipment', 'Exploded views & internals', 'Architecture', 'Personal'];
@@ -474,7 +474,7 @@
       ${ALLOWED_DCCS.map(dcc => `<button type="button" class="chip${state.selectedDcc === dcc ? ' active' : ''}" data-dcc="${escapeHtml(dcc)}">${escapeHtml(dcc)}</button>`).join('')}
     `;
 
-    // Fixed allowed Renderers: Corona, Cycles, Redshift
+    // Fixed allowed Renderers: Corona, Cycles, Redshift, Hybrid
     elements.rndFilterList.innerHTML = `
       <button type="button" class="chip${state.selectedRenderer === 'all' ? ' active' : ''}" data-rnd="all">${escapeHtml(t('filters.all'))}</button>
       ${ALLOWED_RENDERERS.map(rnd => `<button type="button" class="chip${state.selectedRenderer === rnd ? ' active' : ''}" data-rnd="${escapeHtml(rnd)}">${escapeHtml(rnd)}</button>`).join('')}

@@ -732,8 +732,11 @@ body {
 /* Studio logo in place of the photo (main page only): no circle crop, no frame, keep the whole mark */
 .brand-avatar.brand-avatar--logo { border-radius: 0; border: 0; box-shadow: none; background: none; overflow: visible; }
 .brand-avatar--logo .brand-avatar-img { object-fit: contain; }
-.about-photo.about-logo { object-fit: contain; border-radius: 0; max-width: 240px; }
-@media (max-width: 640px) { .about-photo.about-logo { max-width: 120px; } }
+.about-photo.about-logo { object-fit: contain; border-radius: 0; max-width: 240px; aspect-ratio: auto; }
+/* Studio About: the 3D logo is centred vertically against the text (desktop) and horizontally when stacked (phone) */
+html[data-hide-tools] .about-inner { align-items: center; }
+.about-logo-wrap { display: flex; justify-content: center; }
+@media (max-width: 640px) { .about-photo.about-logo { max-width: 150px; } }
 
 /* Studio main page (English only): the hero description keeps every word whole, no hyphenation or mid-word breaks */
 /* Studio page cards: the line under the title is the industry only, no separator after it */

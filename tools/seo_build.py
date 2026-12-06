@@ -127,16 +127,16 @@ def thumb_path(file):
 
 
 def alt_text(item):
-    tools = " & ".join(dcc_list(item))
-    rnd = item.get("renderer") or ""
+    # The studio main page shows no software / renderer info, so the alt text leaves the tools out too
     kind = "video" if youtube_id(item) else "render"
     parts = [item.get("name") or "Untitled render", f"{item.get('category') or '3D'} {kind}"]
-    tech = ", ".join(p for p in [tools, rnd] if p)
-    return " - ".join(parts) + (f" made in {tech}" if tech else "")
+    return " - ".join(parts)
 
 
 def keywords(w):
-    return ", ".join(dcc_list(w) + [w.get("renderer") or ""]).strip(", ")
+    # Industries (Personal is shown as R&D on the studio page) instead of software / renderer names
+    inds = ["R&D" if i == "Personal" else i for i in (w.get("industries") or [])]
+    return ", ".join(inds)
 
 
 def build_thumbs(works):
@@ -209,10 +209,6 @@ def static_cards(works, first=True):
     cards = []
     for i, w in enumerate(works):
         i = i if first else i + 4  # the Personal section is below the fold: lazy-load all its images
-        badges = "".join(f'<span class="badge-dcc" data-dcc="{e(d)}">{e(d)}</span>' for d in dcc_list(w))
-        rnd = w.get("renderer") or ""
-        if rnd:
-            badges += f'<span class="badge-rnd" data-rnd="{e(rnd)}">{e(rnd)}</span>'
         loading = 'fetchpriority="high"' if i < 2 else ('' if i < 4 else 'loading="lazy"')
         year = f'<span class="art-year">{e(str(w.get("year") or ""))}</span>' if w.get("year") else ""
         vid = youtube_id(cover(w))
@@ -225,7 +221,7 @@ def static_cards(works, first=True):
             f'<img class="art-img" src="{e(card_image(w))}" alt="{e(alt_text(w))}" {loading} decoding="async">{play}{project}</a>'
             f'<div class="art-details"><div class="art-header"><h3 class="art-title">{e(w.get("name") or "")}</h3>{year}</div>'
             f'<div class="art-meta-row"><span class="art-category">{e(w.get("category") or "")}</span>'
-            f'<div class="art-badges-inline">{badges}</div></div>'
+            f'</div>'
             f'<p class="visually-hidden">{e(w.get("description") or "")}</p></div></article>'
         )
     return "\n".join(cards)

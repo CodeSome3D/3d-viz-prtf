@@ -27,6 +27,8 @@
   // Interface texts come from js/i18n.js (EN | PL); without it, keys fall back to English-ish defaults
   const I18N = window.I18N || { t: (k) => k, label: (p, v) => v, lang: 'en' };
   const t = (key, vars) => I18N.t(key, vars);
+  // Studio main page (<html data-hide-tools>): no software / renderer info anywhere (cards, full-size view, alt text, search)
+  const HIDE_TOOLS = document.documentElement.hasAttribute('data-hide-tools');
 
   const SAVE_KEY = 'portfolio_saved_works';
 
@@ -599,8 +601,8 @@
       // Search query (matches title, dcc, renderer, category, description)
       if (query) {
         const titleMatch = (item.name || '').toLowerCase().includes(query);
-        const dccMatch = itemDccs.some(d => d.toLowerCase().includes(query));
-        const rndMatch = (item.renderer || '').toLowerCase().includes(query);
+        const dccMatch = !HIDE_TOOLS && itemDccs.some(d => d.toLowerCase().includes(query));
+        const rndMatch = !HIDE_TOOLS && (item.renderer || '').toLowerCase().includes(query);
         const catMatch = (item.category || '').toLowerCase().includes(query);
         const descMatch = (item.description || '').toLowerCase().includes(query);
         const indMatch = getIndustries(item).some(i => i.toLowerCase().includes(query));
@@ -674,8 +676,8 @@
       const feature = Boolean(state.openProject) && index === 0;
 
       // Badges rendered strictly under the thumbnail in art-details
-      const dccBadgesHtml = dccs.map(d => `<span class="badge-dcc" data-dcc="${escapeHtml(d)}">${escapeHtml(d)}</span>`).join('');
-      const rndBadgeHtml = `<span class="badge-rnd" data-rnd="${escapeHtml(rnd)}">${escapeHtml(rnd)}</span>`;
+      const dccBadgesHtml = HIDE_TOOLS ? '' : dccs.map(d => `<span class="badge-dcc" data-dcc="${escapeHtml(d)}">${escapeHtml(d)}</span>`).join('');
+      const rndBadgeHtml = HIDE_TOOLS ? '' : `<span class="badge-rnd" data-rnd="${escapeHtml(rnd)}">${escapeHtml(rnd)}</span>`;
 
       return `
         <article class="art-card${project ? ' is-project' : ''}${feature ? ' is-feature' : ''}" data-index="${index}">
@@ -974,14 +976,16 @@
 
     // DCC Badges (Multiple supported)
     const dccs = getDccList(item);
-    elements.lightboxDcc.innerHTML = dccs.map(d =>
+    if (elements.lightboxDcc) elements.lightboxDcc.innerHTML = dccs.map(d =>
       `<span class="badge-dcc" data-dcc="${escapeHtml(d)}">${escapeHtml(d)}</span>`
     ).join('');
 
     // Renderer Badge
     const rnd = item.renderer || 'Corona';
-    elements.lightboxRenderer.textContent = rnd;
-    elements.lightboxRenderer.setAttribute('data-rnd', rnd);
+    if (elements.lightboxRenderer) {
+      elements.lightboxRenderer.textContent = rnd;
+      elements.lightboxRenderer.setAttribute('data-rnd', rnd);
+    }
 
     elements.lightboxCategory.textContent = item.category ? I18N.label('category', item.category) : '-';
     elements.lightboxYear.textContent = item.year || '-';
@@ -1444,7 +1448,7 @@
     const rnd = item.renderer || '';
     const tech = [tools, rnd].filter(Boolean).join(', ');
     const base = `${item.name || 'Untitled render'} - ${item.category || '3D'} ${isVideo(item) ? 'video' : 'render'}`;
-    return tech ? `${base} made in ${tech}` : base;
+    return tech && !HIDE_TOOLS ? `${base} made in ${tech}` : base;
   }
 
   // --- YOUTUBE ARTWORKS ---
@@ -1602,6 +1606,7 @@
 
   // Tool badges for a work (DCC tools + render engine)
   function getBadgesHtml(item) {
+    if (HIDE_TOOLS) return '';
     const dccs = getDccList(item).map(d => `<span class="badge-dcc" data-dcc="${escapeHtml(d)}">${escapeHtml(d)}</span>`).join('');
     const rnd = item.renderer ? `<span class="badge-rnd" data-rnd="${escapeHtml(item.renderer)}">${escapeHtml(item.renderer)}</span>` : '';
     return dccs + rnd;

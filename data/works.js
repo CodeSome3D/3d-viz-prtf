@@ -156,7 +156,7 @@ window.PORTFOLIO_WORKS = [
     "year": "2026",
     "description": "CAD modelling and hybrid rendering of an electrosurgical pen",
     "industries": [
-      "Consumer products"
+      "Medical equipment"
     ],
     "cover": "images/goldline-cad/goldline-09-logo.jpg"
   },

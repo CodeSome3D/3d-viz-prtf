@@ -212,6 +212,13 @@
     return item.industries.filter(Boolean);
   }
 
+  // Studio page: industry labels as the work's line under its title (real industries first, the view type last)
+  const VIEW_TYPE = 'Exploded views & internals';
+  function industryLine(item) {
+    const inds = getIndustries(item).length ? getIndustries(item) : getIndustries(item && item._project);
+    return [...inds.filter(i => i !== VIEW_TYPE), ...inds.filter(i => i === VIEW_TYPE)].map(i => I18N.label('industry', i)).join(' · ');
+  }
+
   function isPersonal(item) {
     return getIndustries(item).includes(PERSONAL);
   }
@@ -666,7 +673,7 @@
       const rnd = item.renderer || 'Corona';
       const name = item.name || 'Untitled Render';
       const year = item.year || '';
-      const category = item.category ? I18N.label('category', item.category) : 'Render';
+      const category = HIDE_TOOLS ? industryLine(item) : (item.category ? I18N.label('category', item.category) : 'Render');
       const project = isProject(item);
       const cover = getCover(item);
       const video = isVideo(cover);
@@ -707,11 +714,11 @@
               ${year ? `<span class="art-year">${escapeHtml(year)}</span>` : ''}
             </div>
             <div class="art-meta-row">
-              <span class="art-category">${escapeHtml(category)}</span>
-              <div class="art-badges-inline">
+              ${category ? `<span class="art-category">${escapeHtml(category)}</span>` : ''}
+              ${HIDE_TOOLS ? '' : `<div class="art-badges-inline">
                 ${dccBadgesHtml}
                 ${rndBadgeHtml}
-              </div>
+              </div>`}
             </div>
           </div>
         </article>
@@ -987,7 +994,7 @@
       elements.lightboxRenderer.setAttribute('data-rnd', rnd);
     }
 
-    elements.lightboxCategory.textContent = item.category ? I18N.label('category', item.category) : '-';
+    elements.lightboxCategory.textContent = HIDE_TOOLS ? (industryLine(item) || '-') : (item.category ? I18N.label('category', item.category) : '-');
     elements.lightboxYear.textContent = item.year || '-';
     elements.lightboxDesc.textContent = item.description || t('lightbox.noDesc');
   }
@@ -1614,7 +1621,7 @@
   function showProjectHeader(project) {
     if (!elements.projectHeader) return;
     elements.projectTitle.textContent = project.name || 'Untitled Project';
-    const info = [project.category ? I18N.label('category', project.category) : '', project.year, t('project.items', { n: project.items.length })].filter(Boolean)
+    const info = [HIDE_TOOLS ? industryLine(project) : (project.category ? I18N.label('category', project.category) : ''), project.year, t('project.items', { n: project.items.length })].filter(Boolean)
       .map(text => `<span class="project-info-text">${escapeHtml(text)}</span>`).join('');
     elements.projectInfo.innerHTML = `<span class="project-badge is-inline">${PROJECT_ICON} ${escapeHtml(t('project.badge'))}</span>${info}${getBadgesHtml(project)}`;
     elements.projectDesc.textContent = project.description || '';

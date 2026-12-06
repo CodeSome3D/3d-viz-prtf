@@ -133,6 +133,13 @@ def alt_text(item):
     return " - ".join(parts)
 
 
+def industry_line(w):
+    # Studio page cards: industries under the title (real industries first, the view type last)
+    inds = ["R&D" if i == "Personal" else i for i in (w.get("industries") or [])]
+    view = "Exploded views & internals"
+    return " · ".join([i for i in inds if i != view] + [i for i in inds if i == view])
+
+
 def keywords(w):
     # Industries (Personal is shown as R&D on the studio page) instead of software / renderer names
     inds = ["R&D" if i == "Personal" else i for i in (w.get("industries") or [])]
@@ -220,7 +227,7 @@ def static_cards(works, first=True):
             f'<a class="art-media-wrap has-loaded" href="{e(href)}">'
             f'<img class="art-img" src="{e(card_image(w))}" alt="{e(alt_text(w))}" {loading} decoding="async">{play}{project}</a>'
             f'<div class="art-details"><div class="art-header"><h3 class="art-title">{e(w.get("name") or "")}</h3>{year}</div>'
-            f'<div class="art-meta-row"><span class="art-category">{e(w.get("category") or "")}</span>'
+            f'<div class="art-meta-row"><span class="art-category">{e(industry_line(w))}</span>'
             f'</div>'
             f'<p class="visually-hidden">{e(w.get("description") or "")}</p></div></article>'
         )

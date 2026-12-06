@@ -275,7 +275,7 @@
   const LOCK = document.documentElement.dataset.langLock;
   const SCOPE = document.documentElement.dataset.i18nScope;
   const SCOPED = {
-    studio: { 'industry.Personal': 'R&D', 'search.placeholder': 'Search projects...' }
+    studio: { 'industry.Personal': 'R&D', 'search.placeholder': 'Search projects...', 'lightbox.industry': 'Industry' }
   };
 
   function initialLang() {

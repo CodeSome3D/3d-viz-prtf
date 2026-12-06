@@ -1092,7 +1092,7 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="css/style.css?v=20261114a">
-  <link rel="stylesheet" href="css/studio.css?v=20261206b">
+  <link rel="stylesheet" href="css/studio.css?v=20261206c">
 </head>
 <body>
   <a class="skip-link" href="#workStart" data-i18n="skip">Skip to work</a>
@@ -1217,7 +1217,7 @@
         </div>
       </div>
 
-      <!-- Row 2: primary filter by industry / task (a work can have several) -->
+      <!-- Row 2: primary filter by industry / task (a work can have several); the studio page has no software / renderer filters -->
       <div class="filter-row-primary">
         <div class="filter-subgroup">
           <span class="filter-label" data-i18n="filters.industry">Industry:</span>
@@ -1225,39 +1225,8 @@
             <!-- Populated via JS -->
           </div>
         </div>
-        <button type="button" id="btnMoreFilters" class="more-filters-btn" aria-expanded="false" aria-controls="secondaryFilters">
-          <span id="btnMoreFiltersLabel">Software &amp; renderer</span>
-          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
-        </button>
       </div>
 
-      <!-- Row 3 (collapsed): Category, DCC and Renderer filter chips -->
-      <div class="filter-row-unified" id="secondaryFilters">
-        <div class="filter-subgroup">
-          <span class="filter-label" data-i18n="filters.category">Category:</span>
-          <div class="chip-list" id="catFilterList">
-            <!-- Populated via JS -->
-          </div>
-        </div>
-
-        <div class="filter-divider" aria-hidden="true"></div>
-
-        <div class="filter-subgroup">
-          <span class="filter-label" data-i18n="filters.dcc">DCC:</span>
-          <div class="chip-list" id="dccFilterList">
-            <!-- Populated via JS -->
-          </div>
-        </div>
-
-        <div class="filter-divider" aria-hidden="true"></div>
-
-        <div class="filter-subgroup">
-          <span class="filter-label" data-i18n="filters.renderer">Renderer:</span>
-          <div class="chip-list" id="rndFilterList">
-            <!-- Populated via JS -->
-          </div>
-        </div>
-      </div>
       <!-- Phones: active filters as removable chips -->
       <div id="activeFilters" class="active-filters" hidden></div>
     </div>
@@ -2074,7 +2043,7 @@
   <!-- Scripts -->
   <script src="data/works.js?v=20261115a"></script>
   <script src="js/i18n.js?v=20261206b"></script>
-  <script src="js/app.js?v=20261203d"></script>
+  <script src="js/app.js?v=20261206c"></script>
   <script src="js/editor.js?v=20261203d"></script>
   <script src="js/ba-widget.js?v=20261116b"></script>
 </body>

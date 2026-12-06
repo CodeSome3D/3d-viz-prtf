@@ -734,3 +734,6 @@ body {
 .brand-avatar--logo .brand-avatar-img { object-fit: contain; }
 .about-photo.about-logo { object-fit: contain; border-radius: 0; max-width: 240px; }
 @media (max-width: 640px) { .about-photo.about-logo { max-width: 120px; } }
+
+/* Studio main page (English only): the hero description keeps every word whole, no hyphenation or mid-word breaks */
+html[data-i18n-scope="studio"] .hero-description { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; word-break: normal; }

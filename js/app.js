@@ -548,13 +548,13 @@
     }
 
     // Fixed allowed DCCs: 3ds Max, Blender, Cinema 4D, Autodesk Fusion, ZBrush
-    elements.dccFilterList.innerHTML = `
+    if (elements.dccFilterList) elements.dccFilterList.innerHTML = `
       <button type="button" class="chip${state.selectedDcc === 'all' ? ' active' : ''}" data-dcc="all">${escapeHtml(t('filters.all'))}</button>
       ${ALLOWED_DCCS.map(dcc => `<button type="button" class="chip${state.selectedDcc === dcc ? ' active' : ''}" data-dcc="${escapeHtml(dcc)}">${escapeHtml(dcc)}</button>`).join('')}
     `;
 
     // Fixed allowed Renderers: Corona, Cycles, Redshift, Hybrid
-    elements.rndFilterList.innerHTML = `
+    if (elements.rndFilterList) elements.rndFilterList.innerHTML = `
       <button type="button" class="chip${state.selectedRenderer === 'all' ? ' active' : ''}" data-rnd="all">${escapeHtml(t('filters.all'))}</button>
       ${ALLOWED_RENDERERS.map(rnd => `<button type="button" class="chip${state.selectedRenderer === rnd ? ' active' : ''}" data-rnd="${escapeHtml(rnd)}">${escapeHtml(rnd)}</button>`).join('')}
     `;
@@ -769,10 +769,10 @@
         c.classList.toggle('active', c.dataset.cat === 'all');
       });
     }
-    elements.dccFilterList.querySelectorAll('.chip').forEach(c => {
+    if (elements.dccFilterList) elements.dccFilterList.querySelectorAll('.chip').forEach(c => {
       c.classList.toggle('active', c.dataset.dcc === 'all');
     });
-    elements.rndFilterList.querySelectorAll('.chip').forEach(c => {
+    if (elements.rndFilterList) elements.rndFilterList.querySelectorAll('.chip').forEach(c => {
       c.classList.toggle('active', c.dataset.rnd === 'all');
     });
 
@@ -1127,7 +1127,7 @@
     }
 
     // DCC chip list clicks
-    elements.dccFilterList.addEventListener('click', (e) => {
+    if (elements.dccFilterList) elements.dccFilterList.addEventListener('click', (e) => {
       const chip = e.target.closest('.chip');
       if (!chip) return;
 
@@ -1138,7 +1138,7 @@
     });
 
     // Renderer chip list clicks
-    elements.rndFilterList.addEventListener('click', (e) => {
+    if (elements.rndFilterList) elements.rndFilterList.addEventListener('click', (e) => {
       const chip = e.target.closest('.chip');
       if (!chip) return;
 

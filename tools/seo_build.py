@@ -33,8 +33,7 @@ import re
 import sys
 
 SITE_URL = "https://codesome3d.github.io/3d-viz-prtf/"
-AUTHOR = "Egor Baklykov"
-STUDIO = "DO SOME 3D"
+STUDIO = "Do Some 3D Studio"  # main page (root index.html) is the studio page: credits go to the studio
 THUMB_WIDTH = 800
 THUMB_QUALITY = 80
 PROJECT_BADGE = ('<span class="project-badge"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" '
@@ -248,7 +247,7 @@ def video_object(w):
         "dateCreated": str(w.get("year") or ""),
         "genre": w.get("category") or "",
         "keywords": keywords(w),
-        "creator": {"@type": "Person", "name": AUTHOR},
+        "creator": {"@type": "Organization", "name": STUDIO},
     })
     return obj
 
@@ -261,7 +260,7 @@ def gallery_jsonld(works):
         "@type": "ImageGallery",
         "name": f"{STUDIO} - Technical 3D Animation & Product Visualization Portfolio",
         "url": SITE_URL,
-        "author": {"@id": SITE_URL + "#person"},
+        "author": {"@id": SITE_URL + "#organization"},
         "image": [
             {
                 "@type": "ImageObject",
@@ -272,9 +271,9 @@ def gallery_jsonld(works):
                 "dateCreated": str(w.get("year") or ""),
                 "genre": w.get("category") or "",
                 "keywords": keywords(w),
-                "creator": {"@type": "Person", "name": AUTHOR},
-                "creditText": AUTHOR,
-                "copyrightNotice": AUTHOR,
+                "creator": {"@type": "Organization", "name": STUDIO},
+                "creditText": STUDIO,
+                "copyrightNotice": STUDIO,
             }
             for w in works
             if not youtube_id(w)

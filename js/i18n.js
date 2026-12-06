@@ -14,8 +14,8 @@
 
   const STRINGS = {
     en: {
-      'meta.title': 'DO SOME 3D | Technical 3D Animation & Product Visualization for Industry',
-      'meta.description': 'Technical 3D animation and product visualization for industrial, robotics and tech companies. From CAD to final film. 15+ years, 250+ projects, clients including ABB and AMD. Based in Poznań, Poland.',
+      'meta.title': 'Do Some 3D Studio | Technical 3D Animation & Product Visualization for Industry',
+      'meta.description': 'Technical 3D animation and product visualization for industrial, robotics and tech companies. From CAD to final film. 15+ years, 250+ projects, clients including ABB and AMD.',
       'lang.group': 'Language',
       'lang.en': 'English',
       'lang.pl': 'Polski',
@@ -27,7 +27,7 @@
       'nav.contact': 'Contact',
       'nav.ai': 'AI Production',
       'nav.aiTitle': 'Open my AI production portfolio',
-      'hero.kicker.role': 'Technical 3D Studio',
+      'hero.kicker.role': 'Technical 3D Visualization',
       'hero.kicker.place': 'Poznań, PL',
       'hero.title': 'Show how your product works.',
       'hero.text': 'Technical 3D animation and product visualization for industrial, robotics and tech companies. From your CAD files to a film your customers understand in seconds.',
@@ -82,10 +82,10 @@
       'empty.title': 'No matching works found',
       'empty.text': 'Try other search words, pick another industry, or reset the filters.',
       'empty.reset': 'Reset filters',
-      'personal.title': 'Personal & concept',
-      'personal.lede': 'Concept art, R&D and experiments.',
+      'personal.title': 'R&D',
+      'personal.lede': 'Concept work, research and experiments.',
       'services.kicker': 'Services',
-      'services.title': 'What I make',
+      'services.title': 'What we make',
       'services.1.title': 'Product & technical animation',
       'services.1.text': 'Assembly, disassembly, mechanisms in motion, camera flythroughs. From CAD to final edit.',
       'services.2.title': 'Exploded views & internals',
@@ -96,8 +96,8 @@
       'services.4.text': 'Blender and 3D visualization workshops for marketing and engineering teams, in English, Polish or Russian.',
       'about.kicker': 'About',
       'about.title': 'About the studio',
-      'about.p1': 'DO SOME 3D is a technical 3D visualization studio based in Poznań, Poland. We turn CAD files and technical drawings into clear product renders, animations and exploded views for industrial and technology companies.',
-      'about.p2': 'The studio is led by Egor Baklykov, a 3D artist with a background in radio electronics. We read CAD files and technical drawings the way engineers do, so complex machinery is shown accurately, not just attractively.',
+      'about.p1': 'Do Some 3D Studio creates technical 3D visualization for industrial and technology companies. We turn CAD files and technical drawings into clear product renders, animations and exploded views.',
+      'about.p2': 'We read CAD files and technical drawings the way engineers do, so complex machinery is shown accurately, not just attractively.',
       'about.p3': 'We work in English, Polish and Russian.',
       'contact.kicker': 'Contact',
       'ba.before': 'Before',
@@ -107,8 +107,8 @@
       'contact.title': 'Have a product to show?',
       'contact.copied': 'Email address copied to clipboard',
       'contact.copyManual': 'Email address: {email}',
-      'contact.text': "Send me your CAD files, drawings or even photos, and a few words about where the visuals will be used. I'll reply within 2 business days with questions and a rough estimate.",
-      'footer.title': 'DO SOME 3D · Technical 3D Animation & Product Visualization · Poznań, Poland',
+      'contact.text': "Send us your CAD files, drawings or even photos, and a few words about where the visuals will be used. We'll reply within 2 business days with questions and a rough estimate.",
+      'footer.title': 'Do Some 3D Studio · Technical 3D Animation & Product Visualization',
       'lightbox.close': 'Close',
       'lightbox.prev': 'Previous work',
       'lightbox.next': 'Next work',
@@ -141,7 +141,7 @@
     },
 
     pl: {
-      'meta.title': 'DO SOME 3D | Animacje techniczne 3D i wizualizacje produktów dla przemysłu',
+      'meta.title': 'Do Some 3D Studio | Animacje techniczne 3D i wizualizacje produktów dla przemysłu',
       'meta.description': 'Animacje techniczne 3D i wizualizacje produktów dla firm przemysłowych, robotycznych i technologicznych. Od plików CAD do gotowego filmu. Ponad 15 lat doświadczenia, ponad 250 projektów, klienci m.in. ABB i AMD. Poznań.',
       'lang.group': 'Język',
       'lang.en': 'English',
@@ -235,7 +235,7 @@
       'contact.copied': 'Adres e-mail skopiowany do schowka',
       'contact.copyManual': 'Adres e-mail: {email}',
       'contact.text': 'Wyślij mi pliki CAD, rysunki, a nawet zdjęcia, i napisz kilka słów o tym, gdzie wizualizacje będą używane. Odpowiem w ciągu 2 dni roboczych z pytaniami i wstępną wyceną.',
-      'footer.title': 'DO SOME 3D · Animacje techniczne 3D i wizualizacje produktów · Poznań',
+      'footer.title': 'Do Some 3D Studio · Animacje techniczne 3D i wizualizacje produktów',
       'lightbox.close': 'Zamknij',
       'lightbox.prev': 'Poprzednia praca',
       'lightbox.next': 'Następna praca',
@@ -270,8 +270,16 @@
 
   const LANGS = ['en', 'pl'];
   const STORE_KEY = 'portfolio_lang';
+  // A page can fix its language (<html data-lang-lock="en">: the studio main page is English only)
+  // and override some labels (<html data-i18n-scope="studio">) without changing the other pages
+  const LOCK = document.documentElement.dataset.langLock;
+  const SCOPE = document.documentElement.dataset.i18nScope;
+  const SCOPED = {
+    studio: { 'industry.Personal': 'R&D' }
+  };
 
   function initialLang() {
+    if (LANGS.includes(LOCK)) return LOCK;
     try {
       const fromUrl = new URLSearchParams(location.search).get('lang');
       if (LANGS.includes(fromUrl)) return fromUrl;
@@ -297,7 +305,8 @@
   }
 
   function t(key, vars) {
-    let value = (STRINGS[lang] && STRINGS[lang][key]);
+    let value = SCOPE && SCOPED[SCOPE] ? SCOPED[SCOPE][key] : undefined;
+    if (value === undefined) value = (STRINGS[lang] && STRINGS[lang][key]);
     if (value === undefined) value = STRINGS.en[key];
     if (value === undefined) return key;
     if (typeof value === 'object') {
@@ -335,7 +344,7 @@
   }
 
   function setLang(next, remember = true) {
-    if (!LANGS.includes(next)) return;
+    if (!LANGS.includes(next) || LOCK) return;
     lang = next;
     if (remember) {
       try { localStorage.setItem(STORE_KEY, next); } catch (e) {}

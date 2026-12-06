@@ -728,3 +728,9 @@ body {
 }
 .sync-bar-text { flex: 1 1 18rem; }
 .sync-bar-btn { padding: 0.4rem 0.85rem; font-size: 0.82rem; }
+
+/* Studio logo in place of the photo (main page only): no circle crop, no frame, keep the whole mark */
+.brand-avatar.brand-avatar--logo { border-radius: 0; border: 0; box-shadow: none; background: none; overflow: visible; }
+.brand-avatar--logo .brand-avatar-img { object-fit: contain; }
+.about-photo.about-logo { object-fit: contain; border-radius: 0; max-width: 240px; }
+@media (max-width: 640px) { .about-photo.about-logo { max-width: 120px; } }

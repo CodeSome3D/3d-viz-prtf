@@ -34,6 +34,7 @@ import sys
 
 SITE_URL = "https://codesome3d.github.io/3d-viz-prtf/"
 AUTHOR = "Egor Baklykov"
+STUDIO = "DO SOME 3D"
 THUMB_WIDTH = 800
 THUMB_QUALITY = 80
 PROJECT_BADGE = ('<span class="project-badge"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" '
@@ -258,7 +259,7 @@ def gallery_jsonld(works):
     data = {
         "@context": "https://schema.org",
         "@type": "ImageGallery",
-        "name": f"{AUTHOR} - Technical 3D Animation & Product Visualization Portfolio",
+        "name": f"{STUDIO} - Technical 3D Animation & Product Visualization Portfolio",
         "url": SITE_URL,
         "author": {"@id": SITE_URL + "#person"},
         "image": [

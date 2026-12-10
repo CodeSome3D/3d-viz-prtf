@@ -260,10 +260,19 @@ if (new URLSearchParams(location.search).get('shadow') === '0') wall.visible = f
 // in a same-origin iframe, follow the pointer over the whole parent page too
 try {
   const host = window.parent !== window && window.parent.document;
-  if (host) host.addEventListener('pointermove', e => {
+  let last = null;   // site copy: last pointer position on the page, so scrolling (pointer still) re-aims the light too
+  const follow = () => {
+    if (!last) return;
     const fr = window.frameElement.getBoundingClientRect();
-    onPointer({ clientX: e.clientX - fr.left, clientY: e.clientY - fr.top });
-  });
+    onPointer({ clientX: last.x - fr.left, clientY: last.y - fr.top });
+  };
+  if (host) {
+    host.addEventListener('pointermove', e => {
+      last = { x: e.clientX, y: e.clientY }; follow();
+      if (e.pointerType === 'touch') last = null;   // a finger's last spot means nothing once the page scrolls
+    });
+    host.addEventListener('scroll', follow, { passive: true, capture: true });
+  }
 } catch (_) { /* cross-origin parent: the light follows only inside the widget */ }
 window.__ds3d = { aim, cur, placeLight };
 }

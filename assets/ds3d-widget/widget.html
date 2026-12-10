@@ -203,8 +203,11 @@ const H = 1.15;                 // lamp height above the logo plane
 const DIST = 2.3;               // lamp distance from the logo centre
 const aim = new THREE.Vector2(-0.75, 0.85);   // idle: top-left, like the reference image
 const cur = aim.clone();
+const MAX_TILT = 1.2;            // site copy: cap the light's sideways reach so the shadow stays short and inside the frame
+const tilt = new THREE.Vector2();
 function placeLight(v) {
-  const d = new THREE.Vector3(v.x, v.y, H).normalize().multiplyScalar(DIST);
+  tilt.copy(v).clampLength(0, MAX_TILT);
+  const d = new THREE.Vector3(tilt.x, tilt.y, H).normalize().multiplyScalar(DIST);
   key.position.copy(d);
 }
 placeLight(cur);

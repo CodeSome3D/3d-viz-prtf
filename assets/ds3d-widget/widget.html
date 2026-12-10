@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS3D logo widget</title>
+<meta name="claude:search" content="An interactive 3D logo widget showing the letters D S 3 D as extruded radially brushed steel in a 2x2 grid on a transparent background. A light follows the mouse or finger, so moving the pointer around the logo lights it from that side and swings the shadows. Built with three.js, it resembles a metal sign or product logo under a moving spotlight.">
+<style>
+/* DS3D logo widget, embed build: transparent, no UI. Options: ?shadow=0, ?fit=1.75 */
+:root{--bg:transparent;--ink:#8a939d}  /* no color-scheme: a mismatch with the host page makes iframes paint an opaque backdrop */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:transparent;color:var(--ink);overflow:hidden}
+body{font:14px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+#stage{position:fixed;inset:0;touch-action:none;cursor:crosshair}
+#stage canvas{display:block;width:100%;height:100%}
+#bar{position:fixed;top:max(10px,1.5vh);right:max(10px,1.5vw);display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;z-index:2}
+#bar button{font:13px/1 Inter,system-ui,sans-serif;min-height:34px;padding:0 12px;border-radius:17px;border:1px solid rgba(140,150,160,.45);
+  background:rgba(20,24,28,.55);color:#cfd6dd;cursor:pointer;backdrop-filter:blur(6px)}
+#bar button[aria-pressed=true]{background:rgba(120,200,215,.28);border-color:rgba(120,200,215,.8);color:#fff}
+#bar button:focus-visible{outline:2px solid #7cc8d6;outline-offset:2px}
+body.pv-dark{background:#111418}body.pv-light{background:#e9ecef}
+body.pv-check{background:repeating-conic-gradient(#8f8f8f 0 25%,#6f6f6f 0 50%) 0 0/24px 24px}
+#err{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center;color:#c9d1d9}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage" aria-label="DS3D logo in brushed metal. Move the pointer to light it from that side." role="img"></div>
+<div id="err">Loading the 3D logo...</div>
+<script type="module">
+{
+const err = document.getElementById('err');
+const failTimer = setTimeout(() => { err.style.display = 'grid'; }, 4000);
+let THREE, BGU;
+try { THREE = await import('three'); BGU = await import('three/addons/utils/BufferGeometryUtils.js'); }
+catch (e) { err.textContent = 'Could not load three.js, so the 3D logo cannot be shown.'; err.style.display = 'grid'; throw e; }
+clearTimeout(failTimer); err.style.display = 'none';
+
+// Glyph outlines from DS3D_logo.svg (SVG units, y down).
+const GLYPHS = {"D1":[{"o":[[856.507,632.943],[813.173,632.9],[812.44,632.964],[811.809,633.133],[811.215,633.41],[810.679,633.785],[810.216,634.248],[809.841,634.784],[809.564,635.378],[809.395,636.009],[809.331,636.742],[809.331,647.822],[809.395,648.555],[809.564,649.186],[809.841,649.78],[810.216,650.316],[810.679,650.779],[811.215,651.154],[811.809,651.431],[812.44,651.6],[813.173,651.664],[852.306,651.664],[856.157,651.733],[857.482,651.831],[858.039,651.961],[858.61,652.222],[861.09,652.635],[862.653,653.063],[864.593,653.845],[875.209,659.975],[876.693,661.122],[878.008,662.403],[880.667,665.67],[882.41,668.16],[883.969,670.853],[885.291,673.68],[885.885,675.207],[886.817,678.186],[887.475,681.138],[887.884,684.167],[888.025,687.208],[887.988,688.813],[887.713,691.85],[887.17,694.875],[886.358,697.894],[885.322,700.746],[883.969,703.647],[882.41,706.34],[880.667,708.83],[879.695,710.045],[877.592,712.345],[875.235,714.505],[872.761,716.398],[870.13,718.07],[868.765,718.816],[866.01,720.101],[864.485,720.694],[861.512,721.627],[858.549,722.285],[856.059,722.669],[852.306,722.835],[835.576,722.835],[834.439,722.743],[833.172,722.432],[831.98,721.908],[830.648,720.975],[829.746,720.034],[829.184,719.231],[828.608,718.062],[828.244,716.812],[828.095,715.354],[828.095,692.951],[828.031,692.218],[827.862,691.587],[827.585,690.993],[827.21,690.457],[826.747,689.994],[826.211,689.619],[825.617,689.342],[824.986,689.173],[824.253,689.109],[813.173,689.109],[812.44,689.173],[811.809,689.342],[811.215,689.619],[810.679,689.994],[810.216,690.457],[809.841,690.993],[809.564,691.587],[809.395,692.218],[809.331,692.951],[809.331,737.758],[809.395,738.491],[809.564,739.122],[809.841,739.716],[810.216,740.252],[810.679,740.715],[811.215,741.09],[811.809,741.367],[812.44,741.536],[813.173,741.6],[856.507,741.557],[857.244,741.395],[860.79,740.968],[864.278,740.313],[867.717,739.432],[871.092,738.327],[874.387,737.004],[876.532,736.005],[879.663,734.331],[881.687,733.103],[883.655,731.788],[886.496,729.657],[888.308,728.137],[890.054,726.537],[891.727,724.864],[894.097,722.22],[895.579,720.374],[896.978,718.465],[898.918,715.491],[900.101,713.442],[901.706,710.275],[902.659,708.108],[903.517,705.902],[904.622,702.527],[905.503,699.088],[906.158,695.601],[906.583,692.075],[906.738,689.672],[906.777,686.04],[906.583,682.425],[906.325,680.067],[905.747,676.571],[904.94,673.113],[903.909,669.714],[903.1,667.491],[901.706,664.225],[900.101,661.058],[898.918,659.009],[896.978,656.035],[894.847,653.194],[893.327,651.382],[890.9,648.79],[888.308,646.363],[886.496,644.843],[883.655,642.712],[880.681,640.772],[878.632,639.589],[875.465,637.984],[872.199,636.59],[868.85,635.412],[866.577,634.75],[863.119,633.943],[860.79,633.532],[857.244,633.105]],"h":[]}],"D2":[{"o":[[980.208,876.475],[980.945,876.313],[984.491,875.886],[986.82,875.475],[990.278,874.668],[992.551,874.006],[995.9,872.828],[999.166,871.434],[1002.333,869.829],[1004.382,868.646],[1007.356,866.706],[1010.197,864.575],[1012.009,863.055],[1014.601,860.628],[1017.028,858.036],[1018.548,856.224],[1020.679,853.383],[1022.619,850.409],[1023.802,848.36],[1025.407,845.193],[1026.801,841.927],[1027.61,839.704],[1028.641,836.305],[1029.448,832.847],[1030.026,829.351],[1030.284,826.993],[1030.478,823.378],[1030.439,819.746],[1030.284,817.343],[1029.859,813.817],[1029.204,810.33],[1028.323,806.891],[1027.218,803.516],[1026.36,801.31],[1025.407,799.143],[1023.802,795.976],[1022.619,793.927],[1020.679,790.953],[1019.28,789.044],[1017.798,787.198],[1015.428,784.554],[1013.755,782.881],[1012.009,781.281],[1010.197,779.761],[1007.356,777.63],[1005.388,776.315],[1003.364,775.087],[1000.233,773.413],[998.088,772.414],[994.793,771.091],[991.418,769.986],[987.979,769.105],[984.491,768.45],[980.945,768.023],[980.208,767.861],[936.874,767.818],[936.141,767.882],[935.51,768.051],[934.916,768.328],[934.38,768.703],[933.917,769.166],[933.542,769.702],[933.265,770.296],[933.096,770.927],[933.032,771.66],[933.032,782.74],[933.096,783.473],[933.265,784.104],[933.542,784.698],[933.917,785.234],[934.38,785.697],[934.916,786.072],[935.51,786.349],[936.141,786.518],[936.874,786.582],[976.007,786.582],[979.858,786.651],[981.183,786.749],[981.74,786.879],[982.311,787.14],[984.791,787.553],[986.354,787.981],[988.518,788.873],[998.702,794.753],[1000.557,796.182],[1001.584,797.186],[1002.523,798.292],[1005.289,801.847],[1006.92,804.407],[1007.67,805.771],[1009.023,808.672],[1010.084,811.602],[1010.871,814.543],[1011.19,816.135],[1011.585,819.085],[1011.689,820.605],[1011.689,823.731],[1011.585,825.251],[1011.19,828.201],[1010.498,831.308],[1009.586,834.211],[1009.023,835.664],[1007.67,838.565],[1006.92,839.929],[1005.289,842.489],[1003.343,845.026],[1002.316,846.194],[1000.167,848.343],[997.786,850.345],[995.163,852.182],[993.831,852.988],[991.139,854.388],[988.186,855.612],[986.712,856.11],[983.776,856.898],[980.931,857.434],[978.301,857.684],[976.007,857.753],[959.277,857.753],[958.14,857.661],[956.873,857.35],[955.4,856.664],[954.597,856.102],[953.656,855.2],[952.885,854.149],[952.199,852.676],[951.888,851.409],[951.796,850.272],[951.796,827.869],[951.732,827.136],[951.563,826.505],[951.286,825.911],[950.911,825.375],[950.448,824.912],[949.912,824.537],[949.318,824.26],[948.687,824.091],[947.954,824.027],[936.874,824.027],[936.141,824.091],[935.51,824.26],[934.916,824.537],[934.38,824.912],[933.917,825.375],[933.542,825.911],[933.265,826.505],[933.096,827.136],[933.032,827.869],[933.032,872.676],[933.096,873.409],[933.265,874.04],[933.542,874.634],[933.917,875.17],[934.38,875.633],[934.916,876.008],[935.51,876.285],[936.141,876.454],[936.874,876.518]],"h":[]}],"S":[{"o":[[940.013,699.572],[937.522,699.842],[935.813,700.221],[934.842,700.695],[934.661,700.952],[934.602,701.207],[934.562,702.952],[934.653,705.229],[934.868,706.944],[935.287,708.886],[935.977,711.092],[936.433,712.278],[937.577,714.776],[938.623,716.68],[940.533,719.562],[942.565,722.076],[944.882,724.488],[947.45,726.747],[950.234,728.801],[953.215,730.632],[956.371,732.252],[960.092,733.834],[963.082,734.894],[966.557,735.929],[970.029,736.767],[973.428,737.405],[976.686,737.839],[979.449,738.041],[982.308,738.061],[985.453,737.88],[989.629,737.397],[994.546,736.594],[999.215,735.625],[1003.935,734.408],[1007.814,733.171],[1010.795,732.009],[1013.486,730.73],[1016.359,729.046],[1018.475,727.528],[1020.715,725.571],[1022.662,723.477],[1024.345,721.246],[1025.774,718.9],[1026.948,716.455],[1027.864,713.931],[1028.519,711.348],[1028.911,708.723],[1029.045,705.629],[1028.858,702.572],[1028.387,699.642],[1027.67,696.925],[1026.608,694.193],[1025.477,692.117],[1023.926,689.996],[1023.033,689.004],[1020.979,687.094],[1019.194,685.697],[1016.894,684.125],[1014.779,682.854],[1012.2,681.486],[1009.937,680.436],[1007.267,679.361],[1003.335,678.043],[998.289,676.651],[978.618,671.985],[971.404,670.161],[966.094,668.594],[962.363,667.178],[960.431,666.187],[959.416,665.529],[957.991,664.324],[957.216,663.429],[956.334,661.974],[955.919,660.877],[955.626,659.245],[955.626,658.087],[955.907,656.386],[956.258,655.293],[957.127,653.513],[958.223,651.986],[959.048,651.106],[960.555,649.868],[961.555,649.222],[963.456,648.253],[965.417,647.505],[967.576,646.887],[969.842,646.413],[972.238,646.059],[974.814,645.802],[978.93,645.565],[981.944,645.524],[985.005,645.626],[987.344,645.819],[989.699,646.133],[992.666,646.703],[995.524,647.437],[998.146,648.281],[1000.466,649.204],[1002.472,650.214],[1003.483,650.852],[1004.916,652.021],[1005.57,652.735],[1006.131,653.52],[1006.675,654.573],[1006.978,655.418],[1007.322,657.077],[1007.498,661.002],[1007.612,661.351],[1008.056,661.692],[1008.71,661.955],[1010.419,662.335],[1012.484,662.571],[1014.899,662.708],[1017.465,662.74],[1019.997,662.666],[1022.299,662.488],[1023.833,662.278],[1025.172,661.957],[1025.776,661.701],[1026.115,661.398],[1026.231,660.725],[1026.102,659.011],[1025.507,655.234],[1024.63,651.946],[1024.068,650.401],[1023.379,648.831],[1021.821,646.056],[1020.1,643.671],[1018.407,641.713],[1016.489,639.812],[1014.358,637.993],[1012.026,636.282],[1009.503,634.701],[1006.8,633.261],[1003.942,631.969],[1000.954,630.833],[997.864,629.859],[994.057,628.915],[990.835,628.322],[987.581,627.909],[984.296,627.678],[980.978,627.633],[977.624,627.774],[973.547,628.191],[970.105,628.75],[966.636,629.501],[963.189,630.442],[959.816,631.567],[956.569,632.872],[953.499,634.351],[950.659,635.996],[948.582,637.426],[946.237,639.353],[944.561,640.995],[942.722,643.161],[941.455,644.975],[940.131,647.332],[939.096,649.779],[938.351,652.304],[937.822,655.406],[937.7,656.965],[937.678,659.029],[937.931,662.045],[938.177,663.493],[938.62,665.337],[939.033,666.645],[939.682,668.28],[940.243,669.433],[941.082,670.88],[942.797,673.197],[944.812,675.285],[946.091,676.392],[947.811,677.697],[949.277,678.684],[951.216,679.85],[953.267,680.948],[955.422,681.983],[960.013,683.899],[964.957,685.656],[970.399,687.333],[975.883,688.846],[989.322,692.321],[995.69,694.189],[998.943,695.31],[1001.862,696.496],[1004.435,697.764],[1006.229,698.838],[1007.457,699.712],[1008.515,700.606],[1009.213,701.309],[1010.275,702.662],[1010.876,703.757],[1011.354,705.244],[1011.472,706.812],[1011.104,708.737],[1010.479,710.136],[1009.772,711.223],[1008.682,712.489],[1007.999,713.141],[1006.98,713.973],[1005.862,714.751],[1004.229,715.699],[1002.452,716.54],[1000.562,717.278],[998.581,717.923],[996.509,718.486],[993.894,719.069],[989.093,719.846],[983.872,720.332],[981.336,720.423],[978.861,720.405],[976.41,720.272],[974.458,720.074],[972.1,719.717],[970.227,719.334],[968.365,718.853],[966.606,718.292],[963.656,717.052],[962.094,716.192],[960.995,715.469],[959.924,714.638],[958.918,713.698],[957.952,712.597],[957.005,711.256],[956.224,709.88],[955.588,708.495],[954.652,705.737],[953.613,701.24],[953.269,700.724],[952.931,700.493],[952.288,700.227],[951.226,699.959],[948.06,699.576],[944.721,699.436]],"h":[]}],"3":[{"o":[[851.322,828.697],[864.942,828.464],[869.827,828.52],[872.124,828.785],[873.443,829.115],[874.549,829.531],[875.447,829.978],[876.656,830.74],[877.714,831.555],[878.768,832.516],[879.786,833.619],[880.62,834.699],[881.457,836.038],[882.142,837.5],[882.691,839.381],[882.875,841.106],[882.779,842.738],[882.52,844.041],[882.14,845.267],[881.614,846.526],[880.97,847.751],[880.19,848.973],[879.061,850.433],[878.088,851.489],[877.0,852.505],[875.867,853.415],[874.676,854.232],[873.046,855.168],[871.723,855.804],[869.963,856.511],[868.17,857.096],[865.928,857.672],[863.674,858.111],[861.455,858.429],[859.258,858.641],[857.127,858.738],[854.995,858.712],[853.275,858.592],[851.166,858.312],[849.093,857.885],[847.391,857.415],[845.328,856.702],[843.343,855.871],[841.4,854.916],[839.592,853.887],[837.658,852.608],[835.409,850.781],[833.567,848.819],[832.334,847.077],[831.768,846.067],[831.36,845.196],[830.445,842.767],[830.032,842.301],[829.579,842.041],[828.792,841.755],[827.574,841.479],[825.978,841.257],[822.948,841.03],[819.555,840.953],[816.162,841.03],[813.132,841.257],[811.537,841.479],[810.323,841.754],[809.564,842.033],[809.078,842.372],[809.015,842.985],[809.281,844.907],[809.6,846.406],[810.05,848.017],[810.658,849.737],[811.452,851.56],[812.461,853.492],[814.449,856.603],[816.141,858.832],[817.339,860.248],[818.933,861.963],[820.382,863.371],[821.938,864.739],[823.596,866.046],[825.357,867.276],[827.603,868.652],[829.961,869.919],[832.385,871.078],[835.243,872.292],[838.066,873.358],[840.448,874.149],[842.862,874.827],[845.392,875.393],[847.644,875.78],[850.077,876.091],[852.728,876.323],[858.536,876.525],[861.579,876.479],[864.639,876.326],[867.659,876.061],[870.008,875.763],[874.476,874.933],[877.127,874.254],[879.176,873.621],[881.167,872.908],[883.581,871.902],[885.46,871.005],[887.747,869.768],[889.949,868.407],[891.637,867.236],[893.637,865.675],[895.138,864.353],[896.871,862.617],[898.133,861.166],[899.803,858.894],[901.205,856.514],[902.339,854.045],[903.203,851.504],[903.795,848.912],[904.113,846.283],[904.169,843.639],[903.93,840.603],[903.492,838.107],[902.866,835.767],[902.083,833.643],[901.177,831.758],[899.811,829.54],[898.387,827.708],[896.993,826.23],[894.522,824.042],[893.643,823.131],[893.237,822.501],[893.047,822.048],[892.982,820.885],[893.047,820.398],[893.237,819.945],[893.967,818.942],[896.993,816.216],[898.387,814.738],[899.102,813.867],[900.503,811.853],[901.639,809.783],[902.746,807.049],[903.571,803.951],[903.852,802.311],[904.033,800.642],[904.118,799.106],[904.061,797.832],[903.76,794.695],[903.292,792.884],[902.447,790.587],[901.091,787.961],[899.342,785.368],[897.208,782.79],[894.719,780.25],[892.315,778.15],[890.581,776.815],[888.743,775.543],[886.805,774.347],[884.767,773.238],[880.965,771.53],[878.68,770.687],[876.348,769.938],[873.998,769.279],[871.079,768.58],[868.235,768.014],[865.002,767.499],[862.5,767.2],[859.695,766.982],[857.046,766.901],[854.482,766.939],[848.936,767.356],[843.76,768.119],[841.223,768.658],[839.164,769.196],[837.172,769.82],[835.25,770.533],[833.038,771.492],[830.945,772.539],[828.669,773.84],[826.595,775.187],[823.544,777.522],[821.813,779.131],[820.261,780.829],[818.837,782.661],[816.947,785.616],[815.462,788.611],[814.756,790.515],[814.078,793.182],[813.817,794.819],[813.616,796.932],[813.714,797.704],[814.151,798.033],[814.839,798.301],[816.273,798.627],[818.34,798.883],[820.818,799.041],[823.49,799.094],[826.162,799.041],[828.64,798.883],[830.707,798.627],[832.145,798.3],[832.857,798.026],[833.247,797.785],[833.578,797.369],[834.588,793.951],[835.423,792.194],[836.043,791.23],[836.803,790.277],[837.713,789.354],[838.937,788.366],[840.147,787.586],[841.475,786.875],[843.235,786.092],[845.543,785.264],[847.522,784.693],[849.566,784.219],[851.96,783.807],[853.962,783.584],[855.919,783.474],[857.927,783.472],[859.944,783.572],[862.435,783.82],[865.027,784.198],[867.292,784.628],[869.595,785.185],[871.456,785.746],[873.237,786.401],[874.589,786.995],[876.244,787.871],[877.486,788.671],[878.612,789.539],[879.642,790.488],[880.823,791.818],[881.645,792.962],[882.323,794.115],[882.884,795.309],[883.218,796.215],[883.652,797.893],[883.83,799.323],[883.805,801.018],[883.519,802.687],[882.913,804.49],[882.2,805.934],[881.349,807.269],[880.502,808.36],[879.474,809.472],[878.4,810.446],[877.306,811.274],[876.02,812.049],[874.871,812.568],[873.706,812.947],[871.299,813.372],[867.153,813.555],[851.325,813.717],[851.247,815.972],[851.25,827.031]],"h":[]}]};
+
+const S = 0.0058, CX = 919.5, CY = 752;         // SVG logo centre, SVG units -> world
+const DEPTH = 0.06, BEV = 0.012;
+
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
+renderer.setClearColor(0x000000, 0);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = null;   // transparent
+const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 50);
+
+// ---- environment: dark studio with a soft front panel and teal side strips (gives the teal bevel rim)
+{
+  const env = new THREE.Scene();
+  const box = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20),
+    new THREE.MeshBasicMaterial({ color: new THREE.Color(0.012, 0.014, 0.018), side: THREE.BackSide }));
+  env.add(box);
+  const panel = (w, h, col, pos, look) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide }));
+    m.position.copy(pos); m.lookAt(look); env.add(m);
+  };
+  const o = new THREE.Vector3();
+  panel(9, 6, new THREE.Color(0.5, 0.52, 0.55), new THREE.Vector3(0, 1, 9), o);        // soft fill behind the viewer
+  const teal = new THREE.Color(0.10, 0.62, 0.72).multiplyScalar(4);
+  panel(1.2, 14, teal, new THREE.Vector3(-9, 0, 2), o);
+  panel(1.2, 14, teal, new THREE.Vector3(9, 0, 2), o);
+  panel(14, 1.2, teal.clone().multiplyScalar(0.8), new THREE.Vector3(0, -9, 2), o);
+  panel(14, 1.2, teal.clone().multiplyScalar(0.6), new THREE.Vector3(0, 9, 2), o);
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(env, 0.02).texture;
+  pm.dispose();
+}
+
+// ---- radial (spun) brushed steel: concentric scratches around the centre of the whole logo
+const NT = 2048;
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function radialCanvas() {
+  const c = document.createElement('canvas'); c.width = c.height = NT;
+  const g = c.getContext('2d'), m = NT / 2;
+  g.fillStyle = '#808080'; g.fillRect(0, 0, NT, NT);
+  for (let i = 0; i < 22000; i++) {
+    const r = Math.sqrt(rnd()) * NT * 0.72, a0 = rnd() * Math.PI * 2, sw = 0.15 + rnd() * 1.1;
+    const v = rnd() < 0.5 ? 255 : 0;
+    g.strokeStyle = `rgba(${v},${v},${v},${0.05 + rnd() * 0.12})`;
+    g.lineWidth = 0.5 + rnd() * 0.9;
+    g.beginPath(); g.arc(m, m, r, a0, a0 + sw); g.stroke();
+  }
+  return c;
+}
+function tex(canvas, srgb) {
+  const t = new THREE.CanvasTexture(canvas);
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return t;
+}
+const rc = radialCanvas();
+const brush = tex(rc, false);
+const brushColor = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = NT;
+  const g = c.getContext('2d'); g.fillStyle = '#e6e6e6'; g.fillRect(0, 0, NT, NT);
+  g.globalAlpha = 0.55; g.globalCompositeOperation = 'multiply'; g.drawImage(rc, 0, 0);
+  g.globalCompositeOperation = 'screen'; g.globalAlpha = 0.25; g.drawImage(rc, 0, 0);
+  return tex(c, true);
+})();
+// anisotropy direction map: tangent to circles around the centre (RG = direction, B = strength)
+const anisoMap = (() => {
+  const n = 256, c = document.createElement('canvas'); c.width = c.height = n;
+  const g = c.getContext('2d'), img = g.createImageData(n, n);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const du = (x + 0.5) / n - 0.5, dv = (1 - (y + 0.5) / n) - 0.5, l = Math.hypot(du, dv) || 1;
+    const tx = -dv / l, ty = du / l, k = (y * n + x) * 4;
+    img.data[k] = (tx * 0.5 + 0.5) * 255; img.data[k + 1] = (ty * 0.5 + 0.5) * 255;
+    img.data[k + 2] = Math.min(1, l * 10) * 255; img.data[k + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; return t;
+})();
+
+const metal = new THREE.MeshPhysicalMaterial({
+  color: 0xb9bec4, metalness: 1, roughness: 0.36, map: brushColor,
+  roughnessMap: brush, bumpMap: brush, bumpScale: 0.12,
+  anisotropy: 0.75, anisotropyMap: anisoMap,
+  envMapIntensity: 1.0, clearcoat: 0.12, clearcoatRoughness: 0.25
+});
+
+// ---- letters
+// Outlines are pre-processed offline: curves upsampled (Catmull-Rom on smooth runs), then inset by the bevel size
+// so the bevel grows back out to the exact SVG outline without folding in tight corners.
+const SMOOTH_ANGLE = THREE.MathUtils.degToRad(35);   // like Blender Auto Smooth at 35 degrees
+// Auto smooth: caps stay perfectly flat; bevels and side walls get angle-limited smooth normals,
+// and the bevel's first ring copies the cap normal so the face rolls into the bevel without a seam.
+function autoSmooth(geo) {
+  const caps = geo.groups[0], pos = geo.attributes.position, uv = geo.attributes.uv;
+  const slice = (attr, a, b) => new THREE.BufferAttribute(attr.array.slice(a * attr.itemSize, b * attr.itemSize), attr.itemSize);
+  const cap = new THREE.BufferGeometry(), side = new THREE.BufferGeometry();
+  const cEnd = caps.start + caps.count;
+  cap.setAttribute('position', slice(pos, 0, cEnd)); cap.setAttribute('uv', slice(uv, 0, cEnd));
+  side.setAttribute('position', slice(pos, cEnd, pos.count)); side.setAttribute('uv', slice(uv, cEnd, pos.count));
+  cap.computeVertexNormals();
+  const sm = BGU.toCreasedNormals(side, SMOOTH_ANGLE);
+  const sp = sm.attributes.position, sn = sm.attributes.normal, zTop = DEPTH + BEV, zBot = -BEV, eps = 1e-6;
+  for (let i = 0; i < sp.count; i++) {
+    const z = sp.getZ(i);
+    if (Math.abs(z - zTop) < eps) sn.setXYZ(i, 0, 0, 1);
+    else if (Math.abs(z - zBot) < eps) sn.setXYZ(i, 0, 0, -1);
+  }
+  const merged = BGU.mergeGeometries([cap, sm], false);
+  return merged;
+}
+const logo = new THREE.Group();
+const toV = ([x, y]) => new THREE.Vector2((x - CX) * S, -(y - CY) * S);
+const geos = [];
+for (const key of Object.keys(GLYPHS)) {
+  for (const p of GLYPHS[key]) {
+    const shape = new THREE.Shape(p.o.map(toV));
+    for (const h of p.h) shape.holes.push(new THREE.Path(h.map(toV)));
+    geos.push(new THREE.ExtrudeGeometry(shape, {
+      depth: DEPTH, bevelEnabled: true, bevelThickness: BEV, bevelSize: BEV * 0.9,
+      bevelOffset: 0, bevelSegments: 10, curveSegments: 1
+    }));
+  }
+}
+// one shared brush centre: UVs map the whole logo, centred on its middle
+const lb = new THREE.Box3();
+for (const g of geos) { g.computeBoundingBox(); lb.union(g.boundingBox); }
+const lcx = (lb.min.x + lb.max.x) / 2, lcy = (lb.min.y + lb.max.y) / 2;
+const span = Math.max(lb.max.x - lb.min.x, lb.max.y - lb.min.y) * 1.02;
+for (let g of geos) {
+  const pos = g.attributes.position, uv = g.attributes.uv;
+  for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) - lcx) / span + 0.5, (pos.getY(i) - lcy) / span + 0.5);
+  g = autoSmooth(g);
+  const mesh = new THREE.Mesh(g, metal);
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  logo.add(mesh);
+}
+logo.position.z = BEV;
+scene.add(logo);
+
+// ---- wall
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.55 }));   // shadow only, rest stays transparent
+wall.receiveShadow = true;
+scene.add(wall);
+
+// ---- lights: one key light that follows the pointer, plus a faint fixed fill
+const key = new THREE.SpotLight(0xffffff, 12, 0, Math.PI / 4.2, 0.85, 1.6);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.bias = -0.0004; key.shadow.normalBias = 0.015;
+key.shadow.camera.near = 0.5; key.shadow.camera.far = 8;
+key.shadow.radius = 4;
+scene.add(key, key.target);
+scene.add(new THREE.HemisphereLight(0x9fb4c8, 0x0a0c10, 0.08));
+
+const H = 1.15;                 // lamp height above the logo plane
+const DIST = 2.3;               // lamp distance from the logo centre
+const aim = new THREE.Vector2(-0.75, 0.85);   // idle: top-left, like the reference image
+const cur = aim.clone();
+function placeLight(v) {
+  const d = new THREE.Vector3(v.x, v.y, H).normalize().multiplyScalar(DIST);
+  key.position.copy(d);
+}
+placeLight(cur);
+
+// pointer -> point on the logo plane -> direction from logo centre
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -(DEPTH * 0.5));
+const hit = new THREE.Vector3();
+
+let moved = false;
+function onPointer(e) {
+  const r = stage.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  if (ray.ray.intersectPlane(plane, hit)) aim.set(hit.x, hit.y);
+}
+stage.addEventListener('pointermove', onPointer);
+stage.addEventListener('pointerdown', onPointer);
+if (window.parent === window) stage.addEventListener('pointerleave', () => aim.set(-0.75, 0.85));
+
+// ---- fit the logo to any frame
+let dirty = true, visible = true;   // site copy: redraw only when on screen and something changed
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) dirty = true; }).observe(stage);
+function resize() {
+  dirty = true;
+  const w = stage.clientWidth || innerWidth, h = stage.clientHeight || innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  const need = parseFloat(new URLSearchParams(location.search).get('fit')) || 1.75;  // ?fit=1.6 tighter, 2.0 looser  // world units that must fit (logo is about 1.47 tall, 1.32 wide)
+  const vf = THREE.MathUtils.degToRad(camera.fov);
+  const fitH = need / 2 / Math.tan(vf / 2);
+  const fitW = need / 2 / Math.tan(vf / 2) / camera.aspect;
+  camera.position.set(0, 0, Math.max(fitH, fitW));
+  camera.lookAt(0, 0, 0);
+  camera.updateProjectionMatrix();
+}
+const ro = new ResizeObserver(resize); ro.observe(stage); resize();
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+renderer.setAnimationLoop(() => {
+  if (!visible || (!dirty && cur.distanceToSquared(aim) < 1e-8)) return;
+  dirty = false;
+  const k = reduce.matches ? 1 : 0.12;
+  cur.lerp(aim, k);
+  placeLight(cur);
+  renderer.render(scene, camera);
+});
+// embed options: ?shadow=0 hides the cast shadow
+if (new URLSearchParams(location.search).get('shadow') === '0') wall.visible = false;
+// in a same-origin iframe, follow the pointer over the whole parent page too
+try {
+  const host = window.parent !== window && window.parent.document;
+  if (host) host.addEventListener('pointermove', e => {
+    const fr = window.frameElement.getBoundingClientRect();
+    onPointer({ clientX: e.clientX - fr.left, clientY: e.clientY - fr.top });
+  });
+} catch (_) { /* cross-origin parent: the light follows only inside the widget */ }
+window.__ds3d = { aim, cur, placeLight };
+}
+</script>
+</body>
+</html>

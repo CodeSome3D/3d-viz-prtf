@@ -1092,7 +1092,7 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="css/style.css?v=20261114a">
-  <link rel="stylesheet" href="css/studio.css?v=20261206h">
+  <link rel="stylesheet" href="css/studio.css?v=20261210a">
 </head>
 <body>
   <a class="skip-link" href="#workStart" data-i18n="skip">Skip to work</a>
@@ -1340,7 +1340,11 @@
        ====================================================================== -->
   <section id="about" class="info-section about-section" aria-labelledby="aboutTitle">
     <div class="container about-inner">
-      <picture class="about-logo-wrap"><source srcset="assets/ds3d-logo-3d.webp" type="image/webp"><img class="about-photo about-logo" src="assets/ds3d-logo-3d.png" alt="Do Some 3D Studio logo" width="600" height="672" loading="lazy" decoding="async"></picture>
+      <!-- Interactive 3D logo (assets/ds3d-widget, three.js): shown once it has started; the image stays as the fallback -->
+      <div class="about-logo-box">
+        <picture><source srcset="assets/ds3d-logo-3d.webp" type="image/webp"><img class="about-photo about-logo" src="assets/ds3d-logo-3d.png" alt="Do Some 3D Studio logo" width="600" height="672" loading="lazy" decoding="async"></picture>
+        <iframe class="about-logo-widget" src="assets/ds3d-widget/widget.html?fit=1.93" title="Do Some 3D Studio logo" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+      </div>
       <div class="about-text">
         <p class="section-kicker" data-i18n="about.kicker">About</p>
         <h2 id="aboutTitle" class="section-title" data-i18n="about.title">About the studio</h2>
@@ -2035,7 +2039,7 @@
   <!-- Scripts -->
   <script src="data/works.js?v=20261115a"></script>
   <script src="js/i18n.js?v=20261206d"></script>
-  <script src="js/app.js?v=20261206e"></script>
+  <script src="js/app.js?v=20261210a"></script>
   <script src="js/editor.js?v=20261203d"></script>
   <script src="js/ba-widget.js?v=20261116b"></script>
 </body>

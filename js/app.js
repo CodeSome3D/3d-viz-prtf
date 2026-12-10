@@ -417,6 +417,24 @@
     }
   }
 
+  // Studio About: show the interactive 3D logo once it has started (it sets window.__ds3d);
+  // if it never does (no WebGL, three.js blocked), the logo image simply stays
+  function initLogoWidget() {
+    const box = document.querySelector('.about-logo-box');
+    const frame = box && box.querySelector('.about-logo-widget');
+    if (!frame) return;
+    let tries = 0, timer = null;
+    const check = () => {
+      let ready = false;
+      try { ready = Boolean(frame.contentWindow && frame.contentWindow.__ds3d); } catch (e) {}
+      if (ready) box.classList.add('is-live');
+      if (ready || ++tries > 80) clearInterval(timer);
+    };
+    const watch = () => { clearInterval(timer); tries = 0; timer = setInterval(check, 150); };
+    frame.addEventListener('load', watch);
+    watch();
+  }
+
   // --- INITIALIZATION ---
   function init() {
     initAdminMode();
@@ -425,6 +443,7 @@
     applyFilters();
     bindEvents();
     initPhoneFilters();
+    initLogoWidget();
     bindLightboxEvents();
     bindAuthEvents();
     precacheRemainingWorks();

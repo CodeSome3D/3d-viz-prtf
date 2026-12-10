@@ -735,8 +735,16 @@ body {
 .about-photo.about-logo { object-fit: contain; border-radius: 0; max-width: 185px; aspect-ratio: auto; }
 /* Studio About: the 3D logo is centred vertically against the text (desktop) and horizontally when stacked (phone) */
 html[data-hide-tools] .about-inner { align-items: center; }
-.about-logo-wrap { display: flex; justify-content: center; }
-@media (max-width: 640px) { .about-photo.about-logo { max-width: 150px; } }
+/* The logo box keeps the image size; the 3D widget is drawn 1.4x larger around it (room for its shadow),
+   with the letters at the same size as the image, and replaces the image once it has started */
+.about-logo-box { position: relative; width: 185px; max-width: 100%; margin-inline: auto; }
+.about-logo-box picture { display: block; }
+.about-logo-box .about-logo { display: block; width: 100%; max-width: none; transition: opacity 0.4s; }
+.about-logo-widget { position: absolute; left: 50%; top: 50%; width: 140%; height: 140%; transform: translate(-50%, -50%);
+  border: 0; background: transparent; color-scheme: light; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+.about-logo-box.is-live .about-logo-widget { opacity: 1; pointer-events: auto; }
+.about-logo-box.is-live .about-logo { opacity: 0; }
+@media (max-width: 640px) { .about-logo-box { width: 150px; } }
 
 /* Studio main page (English only): hero, About, services and contact texts keep every word whole, no hyphenation or mid-word breaks */
 /* Studio page cards: the line under the title is the industry only, no separator after it */

@@ -417,12 +417,14 @@
     }
   }
 
-  // Studio About: show the interactive 3D logo once it has started (it sets window.__ds3d);
+  // Studio About (desktop): show the interactive 3D logo once it has started (it sets window.__ds3d);
   // if it never does (no WebGL, three.js blocked), the logo image simply stays
   function initLogoWidget() {
     const box = document.querySelector('.about-logo-box');
     const frame = box && box.querySelector('.about-logo-widget');
-    if (!frame) return;
+    // phones and tablets (touch only, no mouse) and phone-width windows keep the static logo; the widget is not even loaded there
+    if (!frame || matchMedia('(hover: none) and (pointer: coarse), (max-width: 640px)').matches) return;
+    frame.src = frame.dataset.src;
     let tries = 0, timer = null;
     const check = () => {
       let ready = false;
